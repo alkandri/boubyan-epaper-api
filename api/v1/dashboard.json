@@ -1,0 +1,53 @@
+{
+  "updated_at": "SUN, 13 DEC 2026 22:35 AST",
+  "group": "AI & DATA GROUP",
+  "hero_mode": "FRONTIER RADAR",
+  "qr_target_url": "https://www.bankboubyan.com/en/news/571822",
+  "rendered_images": {
+    "sensecraft_with_native_battery_slot": "live_screen_sensecraft_1600x1200.png",
+    "standalone_full_1600x1200": "live_screen_1600x1200.png"
+  },
+  "frontier_radar": {
+    "arena_leader_display": "Gemini 4",
+    "arena_leader_full": "Gemini 4 Carbon",
+    "agentic_coding_display": "Claude 5.2",
+    "agentic_coding_full": "Claude Fable 5.2",
+    "arabic_voice_label": "Arabic Voice AI",
+    "arabic_voice_value": "Msa3ed"
+  },
+  "headlines": {
+    "boubyan_label": "AI & Data Group Focus",
+    "boubyan_focus": "Scaling governed enterprise AI agents & Msa3ed voice intelligence across digital banking channels.",
+    "ai_breakthrough_age": "HOURLY SYNC",
+    "ai_breakthrough": "Autonomous multi-agent reasoning & enterprise data guardrails cut analytics delivery cycles from weeks to hours.",
+    "fintech_tag": "GCC & GLOBAL",
+    "fintech_ai": "Real-time agentic compliance screening and tokenized Sukuk rails lead 2026 digital banking adoption.",
+    "executive_brief_label": "Executive Brief • Scan QR for Full Report",
+    "executive_brief": "Kuwaiti-dialect voice AI handles routine tier-1 banking inquiries 24/7 with zero queue latency."
+  },
+  "kuwait_weather": {
+    "current_c": "21°C",
+    "forecast_5day": [
+      {
+        "day": "SUN",
+        "high_low": "21°/13°"
+      },
+      {
+        "day": "MON",
+        "high_low": "22°/13°"
+      },
+      {
+        "day": "TUE",
+        "high_low": "22°/14°"
+      },
+      {
+        "day": "WED",
+        "high_low": "20°/12°"
+      },
+      {
+        "day": "THU",
+        "high_low": "21°/12°"
+      }
+    ]
+  }
+}
