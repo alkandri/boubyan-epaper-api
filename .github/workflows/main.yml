@@ -1,0 +1,44 @@
+name: Hourly Boubyan AI & DATA GROUP E-Paper Updater
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update Frontier AI Leaders, News, QR & 5-Day Kuwait Weather
+        run: |
+          python3 scripts/update_feed.py
+
+      - name: Render Crisp 1600x1200 E-Paper PNGs
+        run: |
+          npx --yes playwright@1.49.0 install --with-deps chromium
+          npx --yes playwright@1.49.0 screenshot --wait-for-timeout=2000 --viewport-size=1600,1200 "file://${GITHUB_WORKSPACE}/docs/kiosk_sensecraft.html" docs/live_screen_sensecraft_1600x1200.png
+          npx --yes playwright@1.49.0 screenshot --wait-for-timeout=2000 --viewport-size=1600,1200 "file://${GITHUB_WORKSPACE}/docs/kiosk.html" docs/live_screen_1600x1200.png
+
+      - name: Commit Updated JSON, Kiosk HTMLs & 1600x1200 PNGs
+        run: |
+          git config user.name "Boubyan AI & Data Bot"
+          git config user.email "actions@github.com"
+          git add api/v1/dashboard.json docs/kiosk.html docs/kiosk_sensecraft.html docs/live_screen_1600x1200.png docs/live_screen_sensecraft_1600x1200.png
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(epaper): hourly Frontier Radar sync"
+            git pull --rebase origin main || true
+            git push
+          fi
