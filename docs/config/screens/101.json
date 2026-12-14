@@ -1,0 +1,17 @@
+{
+  "id": "101",
+  "managerNameAr": "شاشة #101 — بو سعود (AI & DATA GROUP)",
+  "managerNameEn": "Screen #101 — Bu Saud (AI & DATA GROUP)",
+  "groupTitleEn": "AI & DATA GROUP",
+  "groupTitleAr": "مجموعة الذكاء الاصطناعي والبيانات",
+  "screenLang": "en",
+  "theme": "red",
+  "slots": {
+    "hero": "hero_frontier_ai",
+    "slot1": "feed_ai_breakthrough",
+    "slot2": "feed_islamic_fintech",
+    "card": "card_exec_qr",
+    "footer": "foot_kuwait_weather"
+  },
+  "custom": {}
+}

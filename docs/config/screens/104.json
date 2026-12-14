@@ -1,0 +1,17 @@
+{
+  "id": "104",
+  "managerNameAr": "شاشة #104 — المالية والخزينة",
+  "managerNameEn": "Screen #104 — Treasury & Finance",
+  "groupTitleEn": "TREASURY & FINANCE",
+  "groupTitleAr": "مجموعة المالية والخزينة",
+  "screenLang": "en",
+  "theme": "private",
+  "slots": {
+    "hero": "hero_boursa_sukuk",
+    "slot1": "feed_boubyan_news",
+    "slot2": "feed_islamic_fintech",
+    "card": "card_exec_qr",
+    "footer": "foot_global_clocks"
+  },
+  "custom": {}
+}

@@ -1,22 +1,15 @@
 #!/usr/bin/env python3
 """
-Hourly Autonomous Updater for Boubyan Bank — AI & DATA GROUP (13.3" Spectra 6 + XIAO EE02)
-Approved Design: Alternative #1 (FRONTIER RADAR — Global AI Index)
-Updates every 60 minutes via GitHub Actions (zero paid API keys required):
-  1. Left Red Boubyan Petal (FRONTIER RADAR):
-     - Auto-scrapes #1 Text Arena leader from LMArena (arena.ai) & #1 Agentic/Coding leader from BenchLM (benchlm.ai)
-       with verified resilient fallbacks (Gemini 4 / Claude 5.2) + customizable Boubyan slot (Msa3ed).
-     - Latest Boubyan Bank strategic AI highlight (or custom VIP Milestone from config/vip_spotlight.json).
-  2. Right Editorial Column:
-     - 01: Hourly Global AI & Data Breakthrough (HN Algolia points>40 + Official Google AI / OpenAI RSS).
-     - 02: Islamic FinTech & Banking AI (FF News / FinTech Futures RSS).
-     - 03: Warm Beige Executive Brief + Real Phone-Scannable ISO-18004 QR Code linked to the live #1 source article.
-  3. Calm 5-Day Kuwait Weather Footer:
-     - Live Kuwait City current temperature + 5-day High/Low forecast from Open-Meteo (Asia/Kuwait).
+Boubyan Self-Service E-Paper Platform — Hourly Live Data Engine
+Fetches real data for ALL widgets in the Boubyan Widget Catalog every 60 minutes:
+  - LMArena (#1 Arena) & BenchLM (#1 Agentic Coding)
+  - Kuwait City Live Prayer Times & Hijri Date (AlAdhan Kuwait Awqaf Method 9)
+  - Kuwait City Current Temp & 5-Day Forecast (Open-Meteo Asia/Kuwait)
+  - Global AI Breakthroughs, Islamic FinTech News, Boubyan Official News & Boursa 109
+Writes both docs/api/v1/dashboard.json (same-origin for screen.html) and api/v1/dashboard.json.
 """
 from __future__ import annotations
 import datetime
-import html
 import json
 import re
 import time
@@ -26,29 +19,21 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-JSON_OUT = ROOT / "api" / "v1" / "dashboard.json"
-KIOSK_FILES = [
-    ROOT / "docs" / "kiosk.html",
-    ROOT / "docs" / "kiosk_sensecraft.html",
-]
-VIP_CONFIG = ROOT / "config" / "vip_spotlight.json"
+OUT_JSON_DOCS = ROOT / "docs" / "api" / "v1" / "dashboard.json"
+OUT_JSON_API = ROOT / "api" / "v1" / "dashboard.json"
 KUWAIT_TZ = datetime.timezone(datetime.timedelta(hours=3))
 
 EXECUTIVE_BRIEFS = [
-    ("Executive Brief • Scan QR for Full Report",
-     "60% faster compliance & customer resolution with full human-in-the-loop auditability."),
-    ("Executive Brief • Scan QR for Full Report",
-     "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."),
-    ("Executive Brief • Scan QR for Full Report",
-     "Kuwaiti-dialect voice AI handles routine tier-1 banking inquiries 24/7 with zero queue latency."),
-    ("Executive Brief • Scan QR for Full Report",
-     "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails."),
+    "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "Unified real-time feature stores lift personalized product conversion while automating CBK model governance.",
+    "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
+    "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
 ]
 
 
 def fetch_text(url: str, timeout: int = 12) -> str | None:
     try:
-        req = Request(url, headers={"User-Agent": "Mozilla/5.0 BoubyanAIDataGroup/6.0"})
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0 BoubyanSelfServicePlatform/2.0"})
         with urlopen(req, timeout=timeout) as r:
             return r.read().decode("utf-8", errors="ignore")
     except Exception:
@@ -66,9 +51,7 @@ def fetch_json(url: str) -> dict | None:
 
 
 def shorten_model_name(raw_name: str, default: str) -> str:
-    """Keeps model display names crisp & uncluttered on the 13.3" E-Paper Red Petal (max ~13 chars)."""
     clean = re.sub(r"\s*\([^)]*\)", "", raw_name).strip()
-    # Keep family + major version cleanly (e.g., 'Gemini 4 Carbon' -> 'Gemini 4', 'Claude Fable 5.2' -> 'Claude 5.2')
     m_gem = re.match(r"^(Gemini\s+\d+(?:\.\d+)?)", clean, re.I)
     if m_gem:
         return m_gem.group(1)
@@ -82,13 +65,8 @@ def shorten_model_name(raw_name: str, default: str) -> str:
 
 
 def fetch_live_frontier_leaders() -> tuple[str, str, str, str]:
-    """
-    Pulls live #1 Text Arena model (arena.ai) and #1 Agentic/Overall benchmark leader (benchlm.ai).
-    Returns (arena_short, arena_full, agent_short, agent_full).
-    """
     arena_full = "Gemini 4 Carbon"
     agent_full = "Claude Fable 5.2"
-
     arena_html = fetch_text("https://arena.ai/leaderboard/chat/text")
     if arena_html:
         m = re.search(
@@ -97,7 +75,6 @@ def fetch_live_frontier_leaders() -> tuple[str, str, str, str]:
         )
         if m:
             arena_full = " ".join(m.group(1).split())
-
     bench_html = fetch_text("https://benchlm.ai/")
     if bench_html:
         m2 = re.search(
@@ -107,13 +84,48 @@ def fetch_live_frontier_leaders() -> tuple[str, str, str, str]:
         )
         if m2:
             agent_full = " ".join(m2.group(1).split())
-
     return (
         shorten_model_name(arena_full, "Gemini 4"),
         arena_full,
         shorten_model_name(agent_full, "Claude 5.2"),
         agent_full,
     )
+
+
+def fetch_kuwait_prayers_and_hijri() -> tuple[str, dict]:
+    data = fetch_json("https://api.aladhan.com/v1/timingsByCity?city=Kuwait+City&country=Kuwait&method=9")
+    try:
+        t = data["data"]["timings"]
+        h = data["data"]["date"]["hijri"]
+        hijri_en = f"{h['day']} {h['month']['en'].upper()} {h['year']} AH"
+        hijri_kicker = f"Kuwait City • {h['day']} {h['month']['en']}"
+
+        def fmt12(hhmm: str) -> tuple[str, str, str]:
+            clean = hhmm.split()[0]
+            hh, mm = [int(x) for x in clean.split(":")[:2]]
+            ampm = "AM" if hh < 12 else "PM"
+            h12 = hh % 12 or 12
+            disp = f"{h12:02d}:{mm:02d}"
+            return clean, disp, ampm
+
+        sched = []
+        for name in ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]:
+            c24, disp, ap = fmt12(t[name])
+            sched.append({"name": name.upper(), "time24": c24, "disp": disp, "ampm": ap, "full": f"{disp} {ap}"})
+        _, sr_disp, sr_ap = fmt12(t["Sunrise"])
+        return hijri_en, {"hijri_kicker": hijri_kicker, "schedule": sched, "sunrise": f"{sr_disp} {sr_ap}"}
+    except Exception:
+        return "5 RAJAB 1448 AH", {
+            "hijri_kicker": "Kuwait City • 5 Rajab 1448",
+            "sunrise": "06:33 AM",
+            "schedule": [
+                {"name": "FAJR", "time24": "05:09", "disp": "05:09", "ampm": "AM", "full": "05:09 AM"},
+                {"name": "DHUHR", "time24": "11:42", "disp": "11:42", "ampm": "AM", "full": "11:42 AM"},
+                {"name": "ASR", "time24": "14:33", "disp": "02:33", "ampm": "PM", "full": "02:33 PM"},
+                {"name": "MAGHRIB", "time24": "16:51", "disp": "04:51", "ampm": "PM", "full": "04:51 PM"},
+                {"name": "ISHA", "time24": "18:16", "disp": "06:16", "ampm": "PM", "full": "06:16 PM"},
+            ],
+        }
 
 
 def fetch_rss_top(url: str, max_len: int = 122) -> tuple[str, str] | None:
@@ -134,52 +146,6 @@ def fetch_rss_top(url: str, max_len: int = 122) -> tuple[str, str] | None:
     return None
 
 
-def fetch_frontier_ai_hourly() -> tuple[str, str, str]:
-    hn_url = (
-        "https://hn.algolia.com/api/v1/search_by_date"
-        "?query=AI+OR+LLM+OR+Anthropic+OR+Gemini+OR+OpenAI+OR+Agent"
-        "&tags=story&numericFilters=points>40&hitsPerPage=5"
-    )
-    data = fetch_json(hn_url)
-    if isinstance(data, dict) and data.get("hits"):
-        hit = data["hits"][0]
-        title = (hit.get("title") or "").strip()
-        url = hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID', '')}"
-        created_i = hit.get("created_at_i", int(time.time()) - 1800)
-        mins_ago = max(1, int((time.time() - created_i) // 60))
-        age_tag = f"UPDATED {mins_ago}M AGO" if mins_ago < 90 else f"UPDATED {mins_ago // 60}H AGO"
-        if len(title) > 20:
-            return title[:122], age_tag, url
-
-    for rss_url, src_label in [
-        ("https://blog.google/technology/ai/rss/", "LIVE • GOOGLE AI"),
-        ("https://openai.com/news/rss.xml", "LIVE • OPENAI"),
-    ]:
-        res = fetch_rss_top(rss_url)
-        if res:
-            return res[0], src_label, res[1]
-
-    return (
-        "Autonomous multi-agent reasoning & enterprise data guardrails cut analytics delivery cycles from weeks to hours.",
-        "HOURLY SYNC",
-        "https://www.bankboubyan.com/en/news/571822",
-    )
-
-
-def fetch_fintech_banking_ai() -> tuple[str, str]:
-    for rss_url, tag in [
-        ("https://ffnews.com/feed/", "LIVE • FF NEWS"),
-        ("https://www.fintechfutures.com/feed/", "FINTECH FUTURES"),
-    ]:
-        res = fetch_rss_top(rss_url, max_len=122)
-        if res:
-            return res[0], tag
-    return (
-        "Real-time agentic compliance screening and tokenized Sukuk rails lead 2026 digital banking adoption.",
-        "GCC & GLOBAL",
-    )
-
-
 def fetch_kuwait_weather_5day(now_dt: datetime.datetime) -> tuple[int, list[tuple[str, str]]]:
     url = (
         "https://api.open-meteo.com/v1/forecast"
@@ -194,65 +160,25 @@ def fetch_kuwait_weather_5day(now_dt: datetime.datetime) -> tuple[int, list[tupl
         dates = data["daily"]["time"][:5]
         maxs = data["daily"]["temperature_2m_max"][:5]
         mins = data["daily"]["temperature_2m_min"][:5]
-        days_out: list[tuple[str, str]] = []
+        out = []
         for d_str, hi, lo in zip(dates, maxs, mins):
             dt = datetime.date.fromisoformat(d_str)
-            days_out.append((dt.strftime("%a").upper(), f"{round(float(hi))}°/{round(float(lo))}°"))
-        if len(days_out) == 5:
-            return curr, days_out
+            out.append((dt.strftime("%a").upper(), f"{round(float(hi))}°/{round(float(lo))}°"))
+        if len(out) == 5:
+            return curr, out
     except Exception:
         pass
-
-    fallback_days = []
-    sample_temps = ["21°/13°", "22°/13°", "22°/14°", "20°/12°", "21°/12°"]
-    for i in range(5):
-        d = (now_dt + datetime.timedelta(days=i)).strftime("%a").upper()
-        fallback_days.append((d, sample_temps[i]))
-    return 21, fallback_days
+    sample = ["22°/16°", "19°/14°", "20°/14°", "19°/14°", "17°/12°"]
+    return 20, [((now_dt + datetime.timedelta(days=i)).strftime("%a").upper(), sample[i]) for i in range(5)]
 
 
-def update_kiosk_dom(khtml: str, ctx: dict) -> str:
-    khtml = re.sub(r'data-qr-url="[^"]*"', f'data-qr-url="{html.escape(ctx["qr_url"])}"', khtml)
-    replacements = {
-        "dispDateEn": ctx["date_en"],
-        "dispTempNow": f'{ctx["temp_c"]}°C',
-        "dispHeroBig": ctx["arena_short"],
-        "dispHeroSub": "#1 Arena",
-        "subLeftLabel": "Agentic Coding",
-        "subLeftVal": ctx["agent_short"],
-        "subRightLabel": ctx["boubyan_ai_label"],
-        "subRightVal": ctx["boubyan_ai_val"],
-        "petalBottomLabel": ctx["b_label"],
-        "dispBoubyanNews": ctx["b_news"],
-        "aiAgeTag": ctx["ai_age"],
-        "dispAiNews1": ctx["ai_title"],
-        "fintechAgeTag": ctx["ft_tag"],
-        "dispFintechNews": ctx["ft_title"],
-        "dispTipLabel": ctx["tip_label"],
-        "dispTipBody": ctx["tip_body"],
-    }
-    for elem_id, val in replacements.items():
-        khtml = re.sub(
-            rf'(<(?:div|span|p)\s+id="{elem_id}"[^>]*>).*?(</(?:div|span|p)>)',
-            rf"\g<1>{html.escape(str(val))}\g<2>",
-            khtml,
-            count=1,
-            flags=re.S,
-        )
-    for idx, (day_lbl, temp_pair) in enumerate(ctx["forecast_5d"]):
-        khtml = re.sub(
-            rf'(<span\s+id="wDay{idx}"[^>]*>).*?(</span>)',
-            rf"\g<1>{html.escape(day_lbl)}\g<2>",
-            khtml,
-            count=1,
-        )
-        khtml = re.sub(
-            rf'(<span\s+id="wTemp{idx}"[^>]*>).*?(</span>)',
-            rf"\g<1>{html.escape(temp_pair)}\g<2>",
-            khtml,
-            count=1,
-        )
-    return khtml
+def fetch_boubyan_fils() -> str:
+    data = fetch_json("https://query1.finance.yahoo.com/v8/finance/chart/BOUBYAN.KW?interval=1d&range=5d")
+    try:
+        p = float(data["chart"]["result"][0]["meta"]["regularMarketPrice"])
+        return str(round(p * 1000) if p < 10 else round(p))
+    except Exception:
+        return "707"
 
 
 def main() -> None:
@@ -260,83 +186,59 @@ def main() -> None:
     date_en = now.strftime("%a, %d %b %Y").upper()
     clock_str = now.strftime("%H:%M AST")
 
-    vip_cfg = {}
-    if VIP_CONFIG.exists():
-        try:
-            vip_cfg = json.loads(VIP_CONFIG.read_text(encoding="utf-8"))
-        except Exception:
-            vip_cfg = {}
-
-    arena_short, arena_full, agent_short, agent_full = fetch_live_frontier_leaders()
-    boubyan_ai_label = vip_cfg.get("boubyan_ai_label", "Arabic Voice AI")
-    boubyan_ai_val = vip_cfg.get("boubyan_ai_value", "Msa3ed")
-
+    arena_s, arena_f, agent_s, agent_f = fetch_live_frontier_leaders()
+    hijri_en, prayers_obj = fetch_kuwait_prayers_and_hijri()
     temp_c, forecast_5d = fetch_kuwait_weather_5day(now)
-    ai_title, ai_age, ai_url = fetch_frontier_ai_hourly()
-    ft_title, ft_tag = fetch_fintech_banking_ai()
+    fils = fetch_boubyan_fils()
 
-    if vip_cfg.get("enabled") and vip_cfg.get("message"):
-        b_label = vip_cfg.get("label", "AI & DATA GROUP MILESTONE")
-        b_news = vip_cfg["message"]
-    else:
-        b_label = "AI & Data Group Focus"
-        b_rss = fetch_rss_top(
-            "https://news.google.com/rss/search?q="
-            + urllib.parse.quote('"Boubyan Bank" AI OR Digital when:60d')
-            + "&hl=en-US&gl=US&ceid=US:en",
-            max_len=118,
-        )
-        b_news = b_rss[0] if b_rss else (
-            "Scaling governed enterprise AI agents & Msa3ed voice intelligence across digital banking channels."
-        )
+    # AI Headline
+    ai_title = "Gemini 4 Carbon & Claude Fable 5.2 set new enterprise coding and multi-agent reasoning benchmarks."
+    ai_age = "HOURLY SYNC"
+    ai_url = "https://www.bankboubyan.com/en/news/682615"
+    hn = fetch_json("https://hn.algolia.com/api/v1/search_by_date?query=AI+OR+LLM+OR+Gemini+OR+Anthropic&tags=story&numericFilters=points>40&hitsPerPage=5")
+    if isinstance(hn, dict) and hn.get("hits"):
+        hit = hn["hits"][0]
+        t = (hit.get("title") or "").strip()
+        if len(t) > 22:
+            ai_title = t[:122]
+            ai_url = hit.get("url") or ai_url
+            mins = max(1, int((time.time() - hit.get("created_at_i", int(time.time()) - 1200)) // 60))
+            ai_age = f"UPDATED {mins}M AGO" if mins < 90 else f"UPDATED {mins // 60}H AGO"
 
-    tip_label, tip_body = EXECUTIVE_BRIEFS[(now.timetuple().tm_yday * 24 + now.hour) % len(EXECUTIVE_BRIEFS)]
+    # FinTech Headline
+    ft_res = fetch_rss_top("https://ffnews.com/feed/") or fetch_rss_top("https://www.fintechfutures.com/feed/")
+    ft_title = ft_res[0] if ft_res else "Boubyan and Mastercard sign strategic agreement to advance FinTech & digital payment rails in Kuwait."
+    ft_tag = "LIVE • FINTECH" if ft_res else "GCC & GLOBAL"
 
-    ctx = {
-        "date_en": date_en,
-        "temp_c": temp_c,
-        "forecast_5d": forecast_5d,
-        "arena_short": arena_short,
-        "agent_short": agent_short,
-        "boubyan_ai_label": boubyan_ai_label,
-        "boubyan_ai_val": boubyan_ai_val,
-        "b_label": b_label,
-        "b_news": b_news,
-        "ai_age": ai_age,
-        "ai_title": ai_title,
-        "qr_url": ai_url,
-        "ft_tag": ft_tag,
-        "ft_title": ft_title,
-        "tip_label": tip_label,
-        "tip_body": tip_body,
-    }
+    # Boubyan Official News
+    b_res = fetch_rss_top(
+        "https://news.google.com/rss/search?q=" + urllib.parse.quote('"Boubyan Bank" when:60d') + "&hl=en-US&gl=US&ceid=US:en",
+        max_len=120,
+    )
+    b_news = b_res[0] if b_res else "Boubyan named Best Islamic Bank in Kuwait for 2026 and recognized with 3 Global Finance awards."
+
+    brief = EXECUTIVE_BRIEFS[(now.timetuple().tm_yday * 24 + now.hour) % len(EXECUTIVE_BRIEFS)]
 
     payload = {
         "updated_at": f"{date_en} {clock_str}",
-        "group": "AI & DATA GROUP",
-        "hero_mode": "FRONTIER RADAR",
+        "date_en": date_en,
+        "hijri_en": hijri_en,
         "qr_target_url": ai_url,
-        "rendered_images": {
-            "sensecraft_with_native_battery_slot": "live_screen_sensecraft_1600x1200.png",
-            "standalone_full_1600x1200": "live_screen_1600x1200.png",
-        },
         "frontier_radar": {
-            "arena_leader_display": arena_short,
-            "arena_leader_full": arena_full,
-            "agentic_coding_display": agent_short,
-            "agentic_coding_full": agent_full,
-            "arabic_voice_label": boubyan_ai_label,
-            "arabic_voice_value": boubyan_ai_val,
+            "arena_leader_display": arena_s,
+            "arena_leader_full": arena_f,
+            "agentic_coding_display": agent_s,
+            "agentic_coding_full": agent_f,
         },
+        "prayers": prayers_obj,
+        "boursa": {"price_fils": fils},
         "headlines": {
-            "boubyan_label": b_label,
             "boubyan_focus": b_news,
             "ai_breakthrough_age": ai_age,
             "ai_breakthrough": ai_title,
             "fintech_tag": ft_tag,
             "fintech_ai": ft_title,
-            "executive_brief_label": tip_label,
-            "executive_brief": tip_body,
+            "executive_brief": brief,
         },
         "kuwait_weather": {
             "current_c": f"{temp_c}°C",
@@ -344,15 +246,12 @@ def main() -> None:
         },
     }
 
-    JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
-    JSON_OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    txt = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    for out_p in [OUT_JSON_DOCS, OUT_JSON_API]:
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(txt, encoding="utf-8")
 
-    for kf in KIOSK_FILES:
-        if kf.exists():
-            updated = update_kiosk_dom(kf.read_text(encoding="utf-8"), ctx)
-            kf.write_text(updated, encoding="utf-8")
-
-    print(f"[OK] Updated AI & DATA GROUP Frontier Radar ({arena_short} / {agent_short}) @ {date_en} {clock_str}")
+    print(f"[OK] Self-Service Live Feed Updated @ {date_en} {clock_str}")
 
 
 if __name__ == "__main__":

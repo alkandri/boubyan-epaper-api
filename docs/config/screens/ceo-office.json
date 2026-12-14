@@ -1,0 +1,24 @@
+{
+  "id": "ceo-office",
+  "managerNameAr": "مكتب الإدارة العليا — EXECUTIVE OFFICE",
+  "officeAr": "الإدارة التنفيذية العليا",
+  "groupTitleEn": "EXECUTIVE OFFICE",
+  "theme": "private",
+  "batteryMode": "preview_88",
+  "slots": {
+    "hero": "hero_prayer_hijri",
+    "slot1": "feed_boubyan_news",
+    "slot2": "feed_ai_breakthrough",
+    "card": "card_exec_qr",
+    "footer": "foot_global_clocks"
+  },
+  "custom": {
+    "noteTitle": "Boardroom Focus",
+    "noteTag": "LEADERSHIP",
+    "noteBody": "Consolidating Boubyan's position as Best Islamic Bank in Kuwait 2026 across digital & private channels.",
+    "qrUrl": "https://www.bankboubyan.com/en/news",
+    "msDays": "12 DAYS",
+    "msTitle": "Executive Committee",
+    "msBody": "Annual Strategy & Digital Transformation Board Review."
+  }
+}

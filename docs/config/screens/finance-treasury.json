@@ -1,0 +1,16 @@
+{
+  "id": "finance-treasury",
+  "managerNameAr": "المالية والخزينة — TREASURY & FINANCE",
+  "officeAr": "مجموعة المالية والخزينة",
+  "groupTitleEn": "TREASURY & FINANCE",
+  "theme": "private",
+  "batteryMode": "preview_88",
+  "slots": {
+    "hero": "hero_boursa_sukuk",
+    "slot1": "feed_boubyan_news",
+    "slot2": "feed_islamic_fintech",
+    "card": "card_exec_qr",
+    "footer": "foot_global_clocks"
+  },
+  "custom": {}
+}

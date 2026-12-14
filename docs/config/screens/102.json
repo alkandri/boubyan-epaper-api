@@ -1,0 +1,17 @@
+{
+  "id": "102",
+  "managerNameAr": "شاشة #102 — مكتب الإدارة العليا",
+  "managerNameEn": "Screen #102 — Executive Office",
+  "groupTitleEn": "EXECUTIVE OFFICE",
+  "groupTitleAr": "مكتب الإدارة التنفيذية",
+  "screenLang": "ar",
+  "theme": "private",
+  "slots": {
+    "hero": "hero_prayer_hijri",
+    "slot1": "feed_boubyan_news",
+    "slot2": "feed_ai_breakthrough",
+    "card": "card_exec_qr",
+    "footer": "foot_global_clocks"
+  },
+  "custom": {}
+}

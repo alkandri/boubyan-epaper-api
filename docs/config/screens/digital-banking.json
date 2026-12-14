@@ -1,0 +1,27 @@
+{
+  "id": "digital-banking",
+  "managerNameAr": "المصرفية الرقمية — DIGITAL BANKING",
+  "officeAr": "مجموعة الخدمات المصرفية الرقمية",
+  "groupTitleEn": "DIGITAL BANKING GROUP",
+  "theme": "red",
+  "batteryMode": "preview_88",
+  "slots": {
+    "hero": "hero_group_kpis",
+    "slot1": "feed_islamic_fintech",
+    "slot2": "feed_boubyan_news",
+    "card": "card_upcoming_milestone",
+    "footer": "foot_kuwait_weather"
+  },
+  "custom": {
+    "kpiBig": "99%",
+    "kpiSub": "DIGITAL TXN",
+    "kpiL1": "Voice Banking",
+    "kpiV1": "Msa3ed Live",
+    "kpiL2": "FinTech Partner",
+    "kpiV2": "Mastercard",
+    "kpiFocus": "Empowering seamless 24/7 omnichannel Islamic digital banking across Boubyan App.",
+    "msDays": "14 DAYS",
+    "msTitle": "Next Product Release",
+    "msBody": "Boubyan App Next-Gen Voice & Digital FinTech Release."
+  }
+}
