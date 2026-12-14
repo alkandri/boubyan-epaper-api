@@ -1,4 +1,4 @@
-name: Hourly Boubyan AI & DATA GROUP E-Paper Updater
+name: Hourly Boubyan Self-Service E-Paper Platform Updater
 
 on:
   schedule:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  update-and-render:
+  update-all-screens:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -22,23 +22,32 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Update Frontier AI Leaders, News, QR & 5-Day Kuwait Weather
+      - name: Update Hourly Live Data for All Boubyan Widgets
         run: |
           python3 scripts/update_feed.py
 
-      - name: Render Crisp 1600x1200 E-Paper PNGs
+      - name: Render 1600x1200 PNGs for Every Manager Screen Profile
         run: |
           npx --yes playwright@1.49.0 install --with-deps chromium
-          npx --yes playwright@1.49.0 screenshot --wait-for-timeout=2000 --viewport-size=1600,1200 "file://${GITHUB_WORKSPACE}/docs/kiosk_sensecraft.html" docs/live_screen_sensecraft_1600x1200.png
-          npx --yes playwright@1.49.0 screenshot --wait-for-timeout=2000 --viewport-size=1600,1200 "file://${GITHUB_WORKSPACE}/docs/kiosk.html" docs/live_screen_1600x1200.png
+          python3 -m http.server 8765 --directory docs &
+          SRV_PID=$!
+          sleep 2
+          for f in docs/config/screens/*.json; do
+            SID=$(basename "$f" .json)
+            npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1800 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png"
+          done
+          if [ -f docs/kiosk_sensecraft.html ]; then
+            npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1800 --viewport-size=1600,1200 "http://127.0.0.1:8765/kiosk_sensecraft.html" "docs/live_screen_sensecraft_1600x1200.png"
+          fi
+          kill $SRV_PID || true
 
-      - name: Commit Updated JSON, Kiosk HTMLs & 1600x1200 PNGs
+      - name: Commit Updated Live Feeds & Manager Screen PNGs
         run: |
           git config user.name "Boubyan AI & Data Bot"
           git config user.email "actions@github.com"
-          git add api/v1/dashboard.json docs/kiosk.html docs/kiosk_sensecraft.html docs/live_screen_1600x1200.png docs/live_screen_sensecraft_1600x1200.png
+          git add api/v1/dashboard.json docs/api/v1/dashboard.json docs/screens/*.png docs/live_screen_sensecraft_1600x1200.png || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore(epaper): hourly Frontier Radar sync"
+            git commit -m "chore(self-service): hourly multi-screen sync"
             git pull --rebase origin main || true
             git push
           fi
