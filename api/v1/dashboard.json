@@ -1,5 +1,5 @@
 {
-  "updated_at": "MON, 14 DEC 2026 14:24 AST",
+  "updated_at": "MON, 14 DEC 2026 21:16 AST",
   "date_en": "MON, 14 DEC 2026",
   "hijri_en": "5 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -55,22 +55,22 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1316H AGO",
+    "ai_breakthrough_age": "UPDATED 1323H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "DoorID Launches GhostID to Combat £10m Motor Finance 'Ghost Car' Fraud",
-    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
+    "fintech_ai": "First Hawaiian Secures Final Regulatory Approvals for TriCo Bancshares Acquisition",
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "22°C",
+    "current_c": "15°C",
     "forecast_5day": [
       {
         "day": "MON",
-        "high_low": "22°/14°"
+        "high_low": "23°/14°"
       },
       {
         "day": "TUE",
-        "high_low": "19°/13°"
+        "high_low": "19°/12°"
       },
       {
         "day": "WED",
