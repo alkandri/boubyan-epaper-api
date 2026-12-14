@@ -1,5 +1,5 @@
 {
-  "updated_at": "MON, 14 DEC 2026 09:50 AST",
+  "updated_at": "MON, 14 DEC 2026 13:12 AST",
   "date_en": "MON, 14 DEC 2026",
   "hijri_en": "5 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -10,8 +10,7 @@
     "agentic_coding_full": "Claude Fable 5.2"
   },
   "prayers": {
-    "hijri_kicker": "Kuwait City • 5 Rajab 1448",
-    "sunrise": "06:33 AM",
+    "hijri_kicker": "Kuwait City • 5 Rajab",
     "schedule": [
       {
         "name": "FAJR",
@@ -22,10 +21,10 @@
       },
       {
         "name": "DHUHR",
-        "time24": "11:42",
-        "disp": "11:42",
+        "time24": "11:43",
+        "disp": "11:43",
         "ampm": "AM",
-        "full": "11:42 AM"
+        "full": "11:43 AM"
       },
       {
         "name": "ASR",
@@ -43,34 +42,35 @@
       },
       {
         "name": "ISHA",
-        "time24": "18:16",
-        "disp": "06:16",
+        "time24": "18:14",
+        "disp": "06:14",
         "ampm": "PM",
-        "full": "06:16 PM"
+        "full": "06:14 PM"
       }
-    ]
+    ],
+    "sunrise": "06:34 AM"
   },
   "boursa": {
-    "price_fils": "707"
+    "price_fils": "657"
   },
   "headlines": {
-    "boubyan_focus": "Boubyan named Best Islamic Bank in Kuwait for 2026 and recognized with 3 Global Finance awards.",
-    "ai_breakthrough_age": "HOURLY SYNC",
-    "ai_breakthrough": "Gemini 4 Carbon & Claude Fable 5.2 set new enterprise coding and multi-agent reasoning benchmarks.",
-    "fintech_tag": "GCC & GLOBAL",
-    "fintech_ai": "Boubyan and Mastercard sign strategic agreement to advance FinTech & digital payment rails in Kuwait.",
+    "boubyan_focus": "Best SME Banks 2027 | Middle East",
+    "ai_breakthrough_age": "UPDATED 1315H AGO",
+    "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
+    "fintech_tag": "LIVE • FINTECH",
+    "fintech_ai": "FCA Refuses Grosvenor Funding MLR Registrations, Ordering Immediate Halt to Lending",
     "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "20°C",
+    "current_c": "21°C",
     "forecast_5day": [
       {
         "day": "MON",
-        "high_low": "22°/16°"
+        "high_low": "22°/14°"
       },
       {
         "day": "TUE",
-        "high_low": "19°/14°"
+        "high_low": "19°/13°"
       },
       {
         "day": "WED",
@@ -78,11 +78,11 @@
       },
       {
         "day": "THU",
-        "high_low": "19°/14°"
+        "high_low": "20°/14°"
       },
       {
         "day": "FRI",
-        "high_low": "17°/12°"
+        "high_low": "19°/11°"
       }
     ]
   }
