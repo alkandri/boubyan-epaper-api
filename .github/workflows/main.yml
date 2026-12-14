@@ -7,6 +7,10 @@ on:
   push:
     branches: [ main ]
 
+concurrency:
+  group: boubyan-epaper-sync
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -15,39 +19,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        uses: actions/checkout@v5
 
       - name: Update Hourly Live Data for All Boubyan Widgets
         run: |
+          mkdir -p docs/screens docs/api/v1 api/v1
           python3 scripts/update_feed.py
 
-      - name: Render 1600x1200 PNGs for Every Manager Screen Profile
+      - name: Render 1600x1200 PNGs for Manager Screens
         run: |
+          mkdir -p docs/screens
           npx --yes playwright@1.49.0 install --with-deps chromium
           python3 -m http.server 8765 --directory docs &
           SRV_PID=$!
           sleep 2
           for f in docs/config/screens/*.json; do
+            [ -f "$f" ] || continue
             SID=$(basename "$f" .json)
-            npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1800 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png"
+            npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1500 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png"
           done
-          if [ -f docs/kiosk_sensecraft.html ]; then
-            npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1800 --viewport-size=1600,1200 "http://127.0.0.1:8765/kiosk_sensecraft.html" "docs/live_screen_sensecraft_1600x1200.png"
-          fi
-          kill $SRV_PID || true
+          kill $SRV_PID 2>/dev/null || true
 
       - name: Commit Updated Live Feeds & Manager Screen PNGs
         run: |
           git config user.name "Boubyan AI & Data Bot"
           git config user.email "actions@github.com"
-          git add api/v1/dashboard.json docs/api/v1/dashboard.json docs/screens/*.png docs/live_screen_sensecraft_1600x1200.png || true
+          git add -A api/v1/ docs/api/v1/ docs/screens/
           if ! git diff --staged --quiet; then
             git commit -m "chore(self-service): hourly multi-screen sync"
-            git pull --rebase origin main || true
-            git push
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
           fi
