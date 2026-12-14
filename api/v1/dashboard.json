@@ -1,8 +1,8 @@
 {
-  "updated_at": "SUN, 13 DEC 2026 22:35 AST",
+  "updated_at": "MON, 14 DEC 2026 05:54 AST",
   "group": "AI & DATA GROUP",
   "hero_mode": "FRONTIER RADAR",
-  "qr_target_url": "https://www.bankboubyan.com/en/news/571822",
+  "qr_target_url": "https://news.ycombinator.com/item?id=50167583",
   "rendered_images": {
     "sensecraft_with_native_battery_slot": "live_screen_sensecraft_1600x1200.png",
     "standalone_full_1600x1200": "live_screen_1600x1200.png"
@@ -17,36 +17,36 @@
   },
   "headlines": {
     "boubyan_label": "AI & Data Group Focus",
-    "boubyan_focus": "Scaling governed enterprise AI agents & Msa3ed voice intelligence across digital banking channels.",
-    "ai_breakthrough_age": "HOURLY SYNC",
-    "ai_breakthrough": "Autonomous multi-agent reasoning & enterprise data guardrails cut analytics delivery cycles from weeks to hours.",
-    "fintech_tag": "GCC & GLOBAL",
-    "fintech_ai": "Real-time agentic compliance screening and tokenized Sukuk rails lead 2026 digital banking adoption.",
+    "boubyan_focus": "Boubyan Bank and Mastercard Partner to Accelerate Kuwait’s Fintech Ecosystem Growth",
+    "ai_breakthrough_age": "UPDATED 1307H AGO",
+    "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
+    "fintech_tag": "LIVE • FF NEWS",
+    "fintech_ai": "Unlimit Establishes Hong Kong as Flagship Asia-Pacific Payments Hub",
     "executive_brief_label": "Executive Brief • Scan QR for Full Report",
-    "executive_brief": "Kuwaiti-dialect voice AI handles routine tier-1 banking inquiries 24/7 with zero queue latency."
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "21°C",
+    "current_c": "15°C",
     "forecast_5day": [
       {
-        "day": "SUN",
-        "high_low": "21°/13°"
-      },
-      {
         "day": "MON",
-        "high_low": "22°/13°"
+        "high_low": "22°/15°"
       },
       {
         "day": "TUE",
-        "high_low": "22°/14°"
+        "high_low": "20°/15°"
       },
       {
         "day": "WED",
-        "high_low": "20°/12°"
+        "high_low": "20°/14°"
       },
       {
         "day": "THU",
-        "high_low": "21°/12°"
+        "high_low": "19°/13°"
+      },
+      {
+        "day": "FRI",
+        "high_low": "17°/10°"
       }
     ]
   }
