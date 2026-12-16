@@ -1,5 +1,5 @@
 {
-  "updated_at": "WED, 16 DEC 2026 10:15 AST",
+  "updated_at": "WED, 16 DEC 2026 21:34 AST",
   "date_en": "WED, 16 DEC 2026",
   "hijri_en": "7 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -51,18 +51,18 @@
     "sunrise": "06:35 AM"
   },
   "boursa": {
-    "price_fils": "655"
+    "price_fils": "653"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1360H AGO",
+    "ai_breakthrough_age": "UPDATED 1371H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Visa Data Reveals Asia Pacific as Global Hub for AI-Powered Entrepreneurship",
-    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
+    "fintech_ai": "Qurrent Expands Agentic BPO Platform to Give Finance Leaders Real-Time AI Visibility",
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "18°C",
+    "current_c": "19°C",
     "forecast_5day": [
       {
         "day": "WED",
@@ -70,15 +70,15 @@
       },
       {
         "day": "THU",
-        "high_low": "20°/14°"
+        "high_low": "19°/15°"
       },
       {
         "day": "FRI",
-        "high_low": "18°/9°"
+        "high_low": "18°/10°"
       },
       {
         "day": "SAT",
-        "high_low": "15°/10°"
+        "high_low": "16°/10°"
       },
       {
         "day": "SUN",
