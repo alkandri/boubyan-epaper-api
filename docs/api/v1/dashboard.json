@@ -1,7 +1,7 @@
 {
-  "updated_at": "TUE, 15 DEC 2026 17:32 AST",
-  "date_en": "TUE, 15 DEC 2026",
-  "hijri_en": "6 RAJAB 1448 AH",
+  "updated_at": "WED, 16 DEC 2026 10:15 AST",
+  "date_en": "WED, 16 DEC 2026",
+  "hijri_en": "7 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "arena_leader_display": "Gemini 4",
@@ -10,7 +10,7 @@
     "agentic_coding_full": "Claude Fable 5.2"
   },
   "prayers": {
-    "hijri_kicker": "Kuwait City • 6 Rajab",
+    "hijri_kicker": "Kuwait City • 7 Rajab",
     "schedule": [
       {
         "name": "FAJR",
@@ -21,10 +21,10 @@
       },
       {
         "name": "DHUHR",
-        "time24": "11:43",
-        "disp": "11:43",
+        "time24": "11:44",
+        "disp": "11:44",
         "ampm": "AM",
-        "full": "11:43 AM"
+        "full": "11:44 AM"
       },
       {
         "name": "ASR",
@@ -55,26 +55,22 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1343H AGO",
+    "ai_breakthrough_age": "UPDATED 1360H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Helios Consortium Secures 65.6% Control of CAB Payments in Takeover Bid",
-    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
+    "fintech_ai": "Visa Data Reveals Asia Pacific as Global Hub for AI-Powered Entrepreneurship",
+    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
   },
   "kuwait_weather": {
-    "current_c": "17°C",
+    "current_c": "18°C",
     "forecast_5day": [
       {
-        "day": "TUE",
-        "high_low": "19°/12°"
-      },
-      {
         "day": "WED",
-        "high_low": "20°/14°"
+        "high_low": "19°/14°"
       },
       {
         "day": "THU",
-        "high_low": "19°/13°"
+        "high_low": "20°/14°"
       },
       {
         "day": "FRI",
@@ -83,6 +79,10 @@
       {
         "day": "SAT",
         "high_low": "15°/10°"
+      },
+      {
+        "day": "SUN",
+        "high_low": "17°/10°"
       }
     ]
   }
