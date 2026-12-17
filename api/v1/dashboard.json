@@ -1,7 +1,7 @@
 {
-  "updated_at": "WED, 16 DEC 2026 21:34 AST",
-  "date_en": "WED, 16 DEC 2026",
-  "hijri_en": "7 RAJAB 1448 AH",
+  "updated_at": "THU, 17 DEC 2026 03:42 AST",
+  "date_en": "THU, 17 DEC 2026",
+  "hijri_en": "8 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "arena_leader_display": "Gemini 4",
@@ -10,14 +10,14 @@
     "agentic_coding_full": "Claude Fable 5.2"
   },
   "prayers": {
-    "hijri_kicker": "Kuwait City • 7 Rajab",
+    "hijri_kicker": "Kuwait City • 8 Rajab",
     "schedule": [
       {
         "name": "FAJR",
-        "time24": "05:10",
-        "disp": "05:10",
+        "time24": "05:11",
+        "disp": "05:11",
         "ampm": "AM",
-        "full": "05:10 AM"
+        "full": "05:11 AM"
       },
       {
         "name": "DHUHR",
@@ -28,10 +28,10 @@
       },
       {
         "name": "ASR",
-        "time24": "14:33",
-        "disp": "02:33",
+        "time24": "14:34",
+        "disp": "02:34",
         "ampm": "PM",
-        "full": "02:33 PM"
+        "full": "02:34 PM"
       },
       {
         "name": "MAGHRIB",
@@ -42,32 +42,28 @@
       },
       {
         "name": "ISHA",
-        "time24": "18:14",
-        "disp": "06:14",
+        "time24": "18:15",
+        "disp": "06:15",
         "ampm": "PM",
-        "full": "06:14 PM"
+        "full": "06:15 PM"
       }
     ],
-    "sunrise": "06:35 AM"
+    "sunrise": "06:36 AM"
   },
   "boursa": {
     "price_fils": "653"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1371H AGO",
+    "ai_breakthrough_age": "UPDATED 1377H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Qurrent Expands Agentic BPO Platform to Give Finance Leaders Real-Time AI Visibility",
-    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
+    "fintech_ai": "Hagerty Expands Specialty Insurance Reach via Vertafore PL Rating Integration",
+    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails."
   },
   "kuwait_weather": {
-    "current_c": "19°C",
+    "current_c": "18°C",
     "forecast_5day": [
-      {
-        "day": "WED",
-        "high_low": "19°/14°"
-      },
       {
         "day": "THU",
         "high_low": "19°/15°"
@@ -83,6 +79,10 @@
       {
         "day": "SUN",
         "high_low": "17°/10°"
+      },
+      {
+        "day": "MON",
+        "high_low": "16°/10°"
       }
     ]
   }
