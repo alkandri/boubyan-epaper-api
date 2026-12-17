@@ -1,7 +1,7 @@
 {
-  "updated_at": "THU, 17 DEC 2026 21:46 AST",
-  "date_en": "THU, 17 DEC 2026",
-  "hijri_en": "8 RAJAB 1448 AH",
+  "updated_at": "FRI, 18 DEC 2026 01:37 AST",
+  "date_en": "FRI, 18 DEC 2026",
+  "hijri_en": "9 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "arena_leader_display": "Gemini 4",
@@ -10,21 +10,21 @@
     "agentic_coding_full": "Claude Fable 5.2"
   },
   "prayers": {
-    "hijri_kicker": "Kuwait City • 8 Rajab",
+    "hijri_kicker": "Kuwait City • 9 Rajab",
     "schedule": [
       {
         "name": "FAJR",
-        "time24": "05:11",
-        "disp": "05:11",
+        "time24": "05:12",
+        "disp": "05:12",
         "ampm": "AM",
-        "full": "05:11 AM"
+        "full": "05:12 AM"
       },
       {
         "name": "DHUHR",
-        "time24": "11:44",
-        "disp": "11:44",
+        "time24": "11:45",
+        "disp": "11:45",
         "ampm": "AM",
-        "full": "11:44 AM"
+        "full": "11:45 AM"
       },
       {
         "name": "ASR",
@@ -35,10 +35,10 @@
       },
       {
         "name": "MAGHRIB",
-        "time24": "16:52",
-        "disp": "04:52",
+        "time24": "16:53",
+        "disp": "04:53",
         "ampm": "PM",
-        "full": "04:52 PM"
+        "full": "04:53 PM"
       },
       {
         "name": "ISHA",
@@ -48,26 +48,22 @@
         "full": "06:15 PM"
       }
     ],
-    "sunrise": "06:36 AM"
+    "sunrise": "06:37 AM"
   },
   "boursa": {
     "price_fils": "656"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1395H AGO",
+    "ai_breakthrough_age": "UPDATED 1399H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Nour Private Wealth Scales Independent Wealth Management with Major Canadian Acquisitions",
+    "fintech_ai": "OCR Studio Enhances One-Shot KYC with Active Liveness Detection for Secure Onboarding",
     "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "16°C",
+    "current_c": "14°C",
     "forecast_5day": [
-      {
-        "day": "THU",
-        "high_low": "20°/15°"
-      },
       {
         "day": "FRI",
         "high_low": "19°/11°"
@@ -82,6 +78,10 @@
       },
       {
         "day": "MON",
+        "high_low": "16°/10°"
+      },
+      {
+        "day": "TUE",
         "high_low": "16°/10°"
       }
     ]
