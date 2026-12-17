@@ -1,5 +1,5 @@
 {
-  "updated_at": "THU, 17 DEC 2026 03:42 AST",
+  "updated_at": "THU, 17 DEC 2026 09:48 AST",
   "date_en": "THU, 17 DEC 2026",
   "hijri_en": "8 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -51,38 +51,38 @@
     "sunrise": "06:36 AM"
   },
   "boursa": {
-    "price_fils": "653"
+    "price_fils": "652"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1377H AGO",
+    "ai_breakthrough_age": "UPDATED 1383H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "Hagerty Expands Specialty Insurance Reach via Vertafore PL Rating Integration",
-    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails."
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "18°C",
+    "current_c": "17°C",
     "forecast_5day": [
       {
         "day": "THU",
-        "high_low": "19°/15°"
+        "high_low": "20°/15°"
       },
       {
         "day": "FRI",
-        "high_low": "18°/10°"
+        "high_low": "19°/10°"
       },
       {
         "day": "SAT",
-        "high_low": "16°/10°"
+        "high_low": "16°/11°"
       },
       {
         "day": "SUN",
-        "high_low": "17°/10°"
+        "high_low": "18°/11°"
       },
       {
         "day": "MON",
-        "high_low": "16°/10°"
+        "high_low": "16°/11°"
       }
     ]
   }
