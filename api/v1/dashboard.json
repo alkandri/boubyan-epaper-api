@@ -1,5 +1,5 @@
 {
-  "updated_at": "THU, 17 DEC 2026 16:54 AST",
+  "updated_at": "THU, 17 DEC 2026 21:46 AST",
   "date_en": "THU, 17 DEC 2026",
   "hijri_en": "8 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -55,18 +55,18 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1390H AGO",
+    "ai_breakthrough_age": "UPDATED 1395H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Insignis Chair Giles Hutson Reacts to Bank of England's Decision to Hold Rates at 4%",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework."
+    "fintech_ai": "Nour Private Wealth Scales Independent Wealth Management with Major Canadian Acquisitions",
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "20°C",
+    "current_c": "16°C",
     "forecast_5day": [
       {
         "day": "THU",
-        "high_low": "21°/15°"
+        "high_low": "20°/15°"
       },
       {
         "day": "FRI",
@@ -74,11 +74,11 @@
       },
       {
         "day": "SAT",
-        "high_low": "16°/10°"
+        "high_low": "16°/11°"
       },
       {
         "day": "SUN",
-        "high_low": "17°/10°"
+        "high_low": "17°/11°"
       },
       {
         "day": "MON",
