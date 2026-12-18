@@ -1,5 +1,5 @@
 {
-  "updated_at": "FRI, 18 DEC 2026 04:53 AST",
+  "updated_at": "FRI, 18 DEC 2026 10:34 AST",
   "date_en": "FRI, 18 DEC 2026",
   "hijri_en": "9 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -55,26 +55,26 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1402H AGO",
+    "ai_breakthrough_age": "UPDATED 1408H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "UMX Integrates BNY Mellon Clearing Network to Bridge Crypto and Global Equities",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework."
+    "fintech_ai": "ESTO Group Secures EUR 35 Million Credit Facility to Fuel Baltic Fintech Expansion",
+    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
   },
   "kuwait_weather": {
-    "current_c": "11°C",
+    "current_c": "16°C",
     "forecast_5day": [
       {
         "day": "FRI",
-        "high_low": "19°/10°"
+        "high_low": "18°/10°"
       },
       {
         "day": "SAT",
-        "high_low": "16°/11°"
+        "high_low": "16°/10°"
       },
       {
         "day": "SUN",
-        "high_low": "17°/11°"
+        "high_low": "17°/10°"
       },
       {
         "day": "MON",
