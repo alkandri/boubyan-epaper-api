@@ -1,5 +1,5 @@
 {
-  "updated_at": "FRI, 18 DEC 2026 17:33 AST",
+  "updated_at": "FRI, 18 DEC 2026 22:23 AST",
   "date_en": "FRI, 18 DEC 2026",
   "hijri_en": "9 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -55,14 +55,14 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1415H AGO",
+    "ai_breakthrough_age": "UPDATED 1420H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Bank of Canada Issues Urgent Post-Quantum Cryptography Migration Warning for Payment Providers",
-    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
+    "fintech_ai": "Fiserv Launches Post-Quantum Security Practice to Shield Banks from AI-Driven Cyber Threats",
+    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
   },
   "kuwait_weather": {
-    "current_c": "16°C",
+    "current_c": "13°C",
     "forecast_5day": [
       {
         "day": "FRI",
@@ -70,7 +70,7 @@
       },
       {
         "day": "SAT",
-        "high_low": "16°/11°"
+        "high_low": "16°/10°"
       },
       {
         "day": "SUN",
@@ -82,7 +82,7 @@
       },
       {
         "day": "TUE",
-        "high_low": "16°/9°"
+        "high_low": "16°/10°"
       }
     ]
   }
