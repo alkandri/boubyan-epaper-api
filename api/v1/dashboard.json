@@ -1,5 +1,5 @@
 {
-  "updated_at": "SAT, 19 DEC 2026 12:46 AST",
+  "updated_at": "SAT, 19 DEC 2026 18:16 AST",
   "date_en": "SAT, 19 DEC 2026",
   "hijri_en": "10 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -28,10 +28,10 @@
       },
       {
         "name": "ASR",
-        "time24": "14:35",
-        "disp": "02:35",
+        "time24": "14:34",
+        "disp": "02:34",
         "ampm": "PM",
-        "full": "02:35 PM"
+        "full": "02:34 PM"
       },
       {
         "name": "MAGHRIB",
@@ -55,18 +55,18 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1434H AGO",
+    "ai_breakthrough_age": "UPDATED 1440H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "Tether AI Research Launches QVAC Grid: High-Performance Open-Source AI Inference Engine",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework."
+    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
   },
   "kuwait_weather": {
-    "current_c": "15°C",
+    "current_c": "13°C",
     "forecast_5day": [
       {
         "day": "SAT",
-        "high_low": "15°/10°"
+        "high_low": "16°/10°"
       },
       {
         "day": "SUN",
