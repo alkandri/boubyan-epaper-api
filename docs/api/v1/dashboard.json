@@ -1,7 +1,7 @@
 {
-  "updated_at": "SAT, 19 DEC 2026 22:27 AST",
-  "date_en": "SAT, 19 DEC 2026",
-  "hijri_en": "10 RAJAB 1448 AH",
+  "updated_at": "SUN, 20 DEC 2026 01:40 AST",
+  "date_en": "SUN, 20 DEC 2026",
+  "hijri_en": "11 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "arena_leader_display": "Gemini 4",
@@ -10,21 +10,21 @@
     "agentic_coding_full": "Claude Fable 5.2"
   },
   "prayers": {
-    "hijri_kicker": "Kuwait City • 10 Rajab",
+    "hijri_kicker": "Kuwait City • 11 Rajab",
     "schedule": [
       {
         "name": "FAJR",
-        "time24": "05:12",
-        "disp": "05:12",
+        "time24": "05:13",
+        "disp": "05:13",
         "ampm": "AM",
-        "full": "05:12 AM"
+        "full": "05:13 AM"
       },
       {
         "name": "DHUHR",
-        "time24": "11:45",
-        "disp": "11:45",
+        "time24": "11:46",
+        "disp": "11:46",
         "ampm": "AM",
-        "full": "11:45 AM"
+        "full": "11:46 AM"
       },
       {
         "name": "ASR",
@@ -35,10 +35,10 @@
       },
       {
         "name": "MAGHRIB",
-        "time24": "16:53",
-        "disp": "04:53",
+        "time24": "16:54",
+        "disp": "04:54",
         "ampm": "PM",
-        "full": "04:53 PM"
+        "full": "04:54 PM"
       },
       {
         "name": "ISHA",
@@ -48,26 +48,22 @@
         "full": "06:16 PM"
       }
     ],
-    "sunrise": "06:37 AM"
+    "sunrise": "06:38 AM"
   },
   "boursa": {
     "price_fils": "656"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1444H AGO",
+    "ai_breakthrough_age": "UPDATED 1447H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "Tether AI Research Launches QVAC Grid: High-Performance Open-Source AI Inference Engine",
-    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
   },
   "kuwait_weather": {
-    "current_c": "12°C",
+    "current_c": "11°C",
     "forecast_5day": [
-      {
-        "day": "SAT",
-        "high_low": "16°/10°"
-      },
       {
         "day": "SUN",
         "high_low": "17°/10°"
@@ -82,6 +78,10 @@
       },
       {
         "day": "WED",
+        "high_low": "16°/9°"
+      },
+      {
+        "day": "THU",
         "high_low": "16°/9°"
       }
     ]
