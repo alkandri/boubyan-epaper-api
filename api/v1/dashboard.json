@@ -1,5 +1,5 @@
 {
-  "updated_at": "SAT, 19 DEC 2026 02:14 AST",
+  "updated_at": "SAT, 19 DEC 2026 06:18 AST",
   "date_en": "SAT, 19 DEC 2026",
   "hijri_en": "10 RAJAB 1448 AH",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
@@ -55,14 +55,14 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1424H AGO",
+    "ai_breakthrough_age": "UPDATED 1428H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "Tether AI Research Launches QVAC Grid: High-Performance Open-Source AI Inference Engine",
     "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency."
   },
   "kuwait_weather": {
-    "current_c": "12°C",
+    "current_c": "10°C",
     "forecast_5day": [
       {
         "day": "SAT",
