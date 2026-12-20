@@ -1,88 +1,131 @@
 {
-  "updated_at": "MON, 14 DEC 2026 09:50 AST",
-  "date_en": "MON, 14 DEC 2026",
-  "hijri_en": "5 RAJAB 1448 AH",
+  "updated_at": "SUN, 20 DEC 2026 08:16 AST",
+  "date_en": "SUN, 20 DEC 2026",
+  "date_ar": "الأحد، 20 ديسمبر 2026",
+  "hijri_en": "11 RAJAB 1448 AH",
+  "hijri_ar": "11 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
+    "status": "cached",
     "arena_leader_display": "Gemini 4",
     "arena_leader_full": "Gemini 4 Carbon",
     "agentic_coding_display": "Claude 5.2",
     "agentic_coding_full": "Claude Fable 5.2"
   },
   "prayers": {
-    "hijri_kicker": "Kuwait City • 5 Rajab 1448",
-    "sunrise": "06:33 AM",
+    "status": "live",
+    "hijri_kicker": "Kuwait City • 11 Rajab",
+    "hijri_kicker_en": "Kuwait City • 11 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 11 رَجَب 1448 هـ",
+    "sunrise": "06:38 AM",
+    "sunrise_en": "06:38 AM",
+    "sunrise_ar": "06:38 ص",
     "schedule": [
       {
         "name": "FAJR",
-        "time24": "05:09",
-        "disp": "05:09",
+        "nameAr": "الفجر",
+        "time24": "05:13",
+        "disp": "05:13",
         "ampm": "AM",
-        "full": "05:09 AM"
+        "ampmAr": "ص",
+        "full": "05:13 AM",
+        "fullAr": "05:13 ص"
       },
       {
         "name": "DHUHR",
-        "time24": "11:42",
-        "disp": "11:42",
+        "nameAr": "الظهر",
+        "time24": "11:46",
+        "disp": "11:46",
         "ampm": "AM",
-        "full": "11:42 AM"
+        "ampmAr": "ص",
+        "full": "11:46 AM",
+        "fullAr": "11:46 ص"
       },
       {
         "name": "ASR",
-        "time24": "14:33",
-        "disp": "02:33",
+        "nameAr": "العصر",
+        "time24": "14:35",
+        "disp": "02:35",
         "ampm": "PM",
-        "full": "02:33 PM"
+        "ampmAr": "م",
+        "full": "02:35 PM",
+        "fullAr": "02:35 م"
       },
       {
         "name": "MAGHRIB",
-        "time24": "16:51",
-        "disp": "04:51",
+        "nameAr": "المغرب",
+        "time24": "16:54",
+        "disp": "04:54",
         "ampm": "PM",
-        "full": "04:51 PM"
+        "ampmAr": "م",
+        "full": "04:54 PM",
+        "fullAr": "04:54 م"
       },
       {
         "name": "ISHA",
+        "nameAr": "العشاء",
         "time24": "18:16",
         "disp": "06:16",
         "ampm": "PM",
-        "full": "06:16 PM"
+        "ampmAr": "م",
+        "full": "06:16 PM",
+        "fullAr": "06:16 م"
       }
     ]
   },
   "boursa": {
-    "price_fils": "707"
+    "status": "live",
+    "price_fils": "656"
+  },
+  "kwd_fx": {
+    "status": "live",
+    "base": "KWD",
+    "rates": {
+      "USD": "3.20",
+      "GBP": "2.51",
+      "EUR": "3.00",
+      "SAR": "12.01"
+    },
+    "fallback_en": "Pending live sync",
+    "fallback_ar": "بانتظار التحديث الحي"
   },
   "headlines": {
-    "boubyan_focus": "Boubyan named Best Islamic Bank in Kuwait for 2026 and recognized with 3 Global Finance awards.",
-    "ai_breakthrough_age": "HOURLY SYNC",
-    "ai_breakthrough": "Gemini 4 Carbon & Claude Fable 5.2 set new enterprise coding and multi-agent reasoning benchmarks.",
-    "fintech_tag": "GCC & GLOBAL",
-    "fintech_ai": "Boubyan and Mastercard sign strategic agreement to advance FinTech & digital payment rails in Kuwait.",
-    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance."
+    "boubyan_focus": "Best SME Banks 2027 | Middle East",
+    "ai_breakthrough_age": "UPDATED 1454H AGO",
+    "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
+    "fintech_tag": "LIVE • FINTECH",
+    "fintech_ai": "Tether AI Research Launches QVAC Grid: High-Performance Open-Source AI Inference Engine",
+    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
-    "current_c": "20°C",
+    "status": "live",
+    "current_c": "11°C",
     "forecast_5day": [
       {
+        "day": "SUN",
+        "dayAr": "الأحد",
+        "high_low": "17°/10°"
+      },
+      {
         "day": "MON",
-        "high_low": "22°/16°"
+        "dayAr": "الإثنين",
+        "high_low": "17°/10°"
       },
       {
         "day": "TUE",
-        "high_low": "19°/14°"
+        "dayAr": "الثلاثاء",
+        "high_low": "16°/9°"
       },
       {
         "day": "WED",
-        "high_low": "20°/14°"
+        "dayAr": "الأربعاء",
+        "high_low": "16°/9°"
       },
       {
         "day": "THU",
-        "high_low": "19°/14°"
-      },
-      {
-        "day": "FRI",
-        "high_low": "17°/12°"
+        "dayAr": "الخميس",
+        "high_low": "18°/10°"
       }
     ]
   }
