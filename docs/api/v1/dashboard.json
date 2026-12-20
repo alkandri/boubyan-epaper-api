@@ -1,5 +1,5 @@
 {
-  "updated_at": "SUN, 20 DEC 2026 12:48 AST",
+  "updated_at": "SUN, 20 DEC 2026 13:00 AST",
   "date_en": "SUN, 20 DEC 2026",
   "date_ar": "الأحد، 20 ديسمبر 2026",
   "hijri_en": "11 RAJAB 1448 AH",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "656"
+    "price_fils": "655"
   },
   "kwd_fx": {
     "status": "live",
@@ -95,8 +95,8 @@
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "500 Global Appoints Daif Alrajhi as Partner to Scale Saudi Arabia and MENA Investment Strategy",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance.",
+    "executive_brief_ar": "منصات البيانات اللحظية ترفع كفاءة تخصيص المنتجات المصرفية مع أتمتة حوكمة النماذج الرقابية."
   },
   "kuwait_weather": {
     "status": "live",
