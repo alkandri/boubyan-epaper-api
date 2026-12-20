@@ -1,5 +1,5 @@
 {
-  "updated_at": "SUN, 20 DEC 2026 10:26 AST",
+  "updated_at": "SUN, 20 DEC 2026 12:45 AST",
   "date_en": "SUN, 20 DEC 2026",
   "date_ar": "الأحد، 20 ديسمبر 2026",
   "hijri_en": "11 RAJAB 1448 AH",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1456H AGO",
+    "ai_breakthrough_age": "UPDATED 1458H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "500 Global Appoints Daif Alrajhi as Partner to Scale Saudi Arabia and MENA Investment Strategy",
-    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
-    "executive_brief_ar": "المساعد الصوتي باللهجة الكويتية (مساعد) يعالج استفسارات العملاء على مدار الساعة دون انتظار."
+    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "13°C",
+    "current_c": "16°C",
     "forecast_5day": [
       {
         "day": "SUN",
@@ -110,7 +110,7 @@
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "17°/10°"
+        "high_low": "16°/10°"
       },
       {
         "day": "TUE",
