@@ -16,5 +16,12 @@
   "refreshMinutes": 60,
   "custom": {},
   "refresh_minutes": 60,
-  "updatedAt": 1797761442099
+  "updatedAt": 1797761652549,
+  "sizes": {
+    "hero": 120,
+    "slot1": 100,
+    "slot2": 100,
+    "card": 100,
+    "footer": 100
+  }
 }
