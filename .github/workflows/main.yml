@@ -17,6 +17,7 @@ permissions:
 jobs:
   update-all-screens:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
@@ -27,26 +28,64 @@ jobs:
           python3 scripts/update_feed.py
 
       - name: Render 1600x1200 PNGs for Manager Screens
+        shell: bash
         run: |
           mkdir -p docs/screens
           npx --yes playwright@1.49.0 install --with-deps chromium
-          python3 -m http.server 8765 --directory docs &
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory docs >/tmp/boubyan_http.log 2>&1 &
           SRV_PID=$!
-          sleep 2
+          trap 'kill $SRV_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8765/screen.html >/dev/null 2>&1 && break
+            sleep 0.5
+          done
+          curl -fsS http://127.0.0.1:8765/screen.html >/dev/null
           for f in docs/config/screens/*.json; do
             [ -f "$f" ] || continue
             SID=$(basename "$f" .json)
-            npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1500 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png"
+            [[ "$SID" =~ ^[a-zA-Z0-9_-]+$ ]] || continue
+            npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1500 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png" \
+              || npx --yes playwright@1.49.0 screenshot --wait-for-timeout=2500 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png"
           done
-          kill $SRV_PID 2>/dev/null || true
 
       - name: Commit Updated Live Feeds & Manager Screen PNGs
+        shell: bash
         run: |
+          rm -rf /tmp/boubyan_sync_out
+          mkdir -p /tmp/boubyan_sync_out/api/v1 /tmp/boubyan_sync_out/docs/api/v1 /tmp/boubyan_sync_out/docs/screens
+          cp -a api/v1/. /tmp/boubyan_sync_out/api/v1/
+          cp -a docs/api/v1/. /tmp/boubyan_sync_out/docs/api/v1/
+          cp -a docs/screens/. /tmp/boubyan_sync_out/docs/screens/
+
           git config user.name "Boubyan AI & Data Bot"
           git config user.email "actions@github.com"
-          git add -A api/v1/ docs/api/v1/ docs/screens/
-          if ! git diff --staged --quiet; then
-            git commit -m "chore(self-service): hourly multi-screen sync"
-            git pull --rebase --autostash origin main
-            git push origin HEAD:main
+
+          PUSHED=0
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -f -B main origin/main
+            mkdir -p api/v1 docs/api/v1 docs/screens
+            cp -a /tmp/boubyan_sync_out/api/v1/. api/v1/
+            cp -a /tmp/boubyan_sync_out/docs/api/v1/. docs/api/v1/
+            cp -a /tmp/boubyan_sync_out/docs/screens/. docs/screens/
+            git add -A api/v1/ docs/api/v1/ docs/screens/
+            if git diff --staged --quiet; then
+              echo "No feed or screenshot changes to commit."
+              PUSHED=1
+              break
+            fi
+            git commit -m "chore(self-service): hourly multi-screen sync [skip ci]"
+            if git push origin HEAD:main; then
+              PUSHED=1
+              break
+            fi
+            echo "Push raced with upstream commit (attempt ${attempt}/3); retrying in 2s..."
+            sleep 2
+          done
+
+          rm -rf /tmp/boubyan_sync_out
+          if [ "$PUSHED" -ne 1 ]; then
+            echo "ERROR: Failed to push hourly sync after 3 attempts." >&2
+            exit 1
           fi
+

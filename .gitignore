@@ -1,0 +1,23 @@
+# Boubyan Self-Service Server Sensitive Runtime Data (NEVER commit credentials, secrets, or audit logs)
+server/data/
+**/users.json
+**/auth_secret.key
+**/audit_log.json
+**/sso_config.json
+
+# Python bytecode & caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Temp & log artifacts
+.tmp*
+*.tmp
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

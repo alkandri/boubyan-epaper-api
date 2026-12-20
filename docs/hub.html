@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boubyan Executive E-Paper &amp; 3D Studio Hub — Desktop &amp; Mobile Preview</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    html, body {
+      font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+      background: #0B0D10;
+      color: #F4F4F5;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-titanium-bezel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 38px;
+      padding: 20px 14px 12px 14px;
+      border: 2px solid #3A3F4C;
+      background: linear-gradient(155deg, #252932 0%, #12151B 100%);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform-origin: top left;
+    }
+    .phone-dynamic-island {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 8px;
+      border-radius: 999px;
+      background: #07080B;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .phone-home-bar {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .phone-screen-iframe {
+      display: block;
+      border: 0;
+      border-radius: 26px;
+      background: #0E1013;
+      overflow: hidden;
+    }
+    .hub-hidden-important {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP WORKSPACE & DEVICE SWITCHER BAR (Admin Only; Hidden for Logged-Out & Regular Users) -->
+  <header id="hubHeader" class="hub-hidden-important hidden shrink-0 bg-[#14171D] border-b border-zinc-800/90 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+    <!-- Start: Brand + 3 Workspace Tabs -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <div id="hubBrandWrap" class="flex items-center gap-2 pl-2 border-l border-zinc-800">
+        <span class="w-6 h-6 rounded-md bg-[#D50A27] text-white font-bold text-xs flex items-center justify-center shrink-0">B</span>
+        <span id="i18nHubBrand" class="hidden xl:inline text-xs font-semibold text-white whitespace-nowrap">مركز معاينة بوبيان</span>
+      </div>
+
+      <button type="button" id="btnTabAdmin" data-tab="admin" data-src="./index.html?platform=admin" class="hub-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-[#D50A27] text-white transition whitespace-nowrap">
+        🛡️ منصة الأدمن والتحكم
+      </button>
+      <button type="button" id="btnTabBuilder" data-tab="builder" data-src="./index.html?platform=builder" class="hub-btn px-2.5 py-1 rounded-lg text-[11.5px] font-normal bg-zinc-800/90 text-zinc-200 hover:bg-zinc-700 transition whitespace-nowrap">
+        🎨 منصة الخدمة الذاتية
+      </button>
+      <button type="button" id="btnTab3dStudio" data-tab="3d" data-src="./studio_3d.html" class="hub-btn px-2.5 py-1 rounded-lg text-[11.5px] font-normal bg-zinc-800/90 text-zinc-200 hover:bg-zinc-700 transition whitespace-nowrap">
+        📦 استوديو البوكس ثلاثي الأبعاد
+      </button>
+      <button type="button" id="btnTabScreenPreview" data-tab="kiosk" data-src="./screen.html?id=101" class="hub-btn px-2.5 py-1 rounded-lg text-[11.5px] font-normal bg-zinc-800/90 text-zinc-200 hover:bg-zinc-700 transition whitespace-nowrap">
+        🖥️ شاشة العرض (1600&times;1200)
+      </button>
+    </div>
+
+    <!-- End: Device Mode Switcher / Screen Kiosk Selector + Bilingual UI Toggle -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <!-- Device Mode Switcher + Phone Preset Pills (Visible when ./index.html is active) -->
+      <div id="deviceSwitcherGroup" class="flex flex-wrap items-center gap-1.5">
+        <!-- 4 Device Mode Pills ("live_screen" default active on load) -->
+        <div class="inline-flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5 gap-0.5">
+          <button type="button" id="btnModeLiveScreen" data-mode="live_screen" class="mode-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#D50A27] text-white transition whitespace-nowrap">
+            📱 الموبايل + 🖥️ الشاشة الحية (1600&times;1200)
+          </button>
+          <button type="button" id="btnModeSplit" data-mode="split" class="mode-btn px-2.5 py-1 rounded-md text-[11px] font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition whitespace-nowrap">
+            🖥️ + 📱 كمبيوتر وموبايل
+          </button>
+          <button type="button" id="btnModeMobile" data-mode="mobile" class="mode-btn px-2.5 py-1 rounded-md text-[11px] font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition whitespace-nowrap">
+            <span id="i18nModeMobilePrefix">📱 موبايل</span> (<span id="btnMobileDimLabel" dir="ltr">390&times;844</span>)
+          </button>
+          <button type="button" id="btnModeDesktop" data-mode="desktop" class="mode-btn px-2.5 py-1 rounded-md text-[11px] font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition whitespace-nowrap">
+            🖥️ كمبيوتر كامل
+          </button>
+        </div>
+
+        <!-- 3 Phone Dimension Presets (Visible in live_screen, split & mobile modes) -->
+        <div id="phonePresetsGroup" class="inline-flex items-center bg-zinc-900/90 border border-zinc-800 rounded-lg p-0.5 gap-0.5" dir="ltr">
+          <button type="button" data-w="390" data-h="844" class="preset-btn px-2 py-1 rounded-md text-[10.5px] font-semibold bg-zinc-700 text-white transition whitespace-nowrap">
+            390&times;844 iPhone
+          </button>
+          <button type="button" data-w="375" data-h="667" class="preset-btn px-2 py-1 rounded-md text-[10.5px] font-normal text-zinc-400 hover:text-white transition whitespace-nowrap">
+            375&times;667 SE
+          </button>
+          <button type="button" data-w="430" data-h="932" class="preset-btn px-2 py-1 rounded-md text-[10.5px] font-normal text-zinc-400 hover:text-white transition whitespace-nowrap">
+            430&times;932 Max
+          </button>
+        </div>
+      </div>
+
+      <!-- 1600x1200 Screen Selector Pills (Visible when ./screen.html tab is active) -->
+      <div id="screenPreviewGroup" class="hidden flex flex-wrap items-center gap-1.5">
+        <span id="i18nKioskBarLbl" class="text-[11px] text-zinc-300 font-medium whitespace-nowrap">🖥️ شاشة المدير (1600&times;1200 + باركود QR):</span>
+        <div class="inline-flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5 gap-0.5" dir="ltr">
+          <button type="button" data-screen-id="101" class="screen-id-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-[#D50A27] text-white transition">#101</button>
+          <button type="button" data-screen-id="102" class="screen-id-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition">#102</button>
+          <button type="button" data-screen-id="103" class="screen-id-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition">#103</button>
+          <button type="button" data-screen-id="104" class="screen-id-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition">#104</button>
+        </div>
+        <span id="lblScreenKioskScale" dir="ltr" class="text-[10.5px] font-mono text-zinc-400"></span>
+        <a id="lnkOpenRawScreen" href="./screen.html?id=101" target="_blank" rel="noopener" class="px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[10.5px] text-emerald-400 transition whitespace-nowrap">↗ فتح 1600&times;1200</a>
+      </div>
+
+      <!-- Synced Bilingual Hub UI Language Toggle (0ms sync with index.html) -->
+      <button type="button" id="btnHubLang" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-800/90 hover:bg-zinc-700 text-zinc-100 border border-zinc-700/80 transition whitespace-nowrap shrink-0" title="Switch to English">
+        🌐 EN
+      </button>
+      <!-- Admin Sign-Out Button (clears auth session, calls /api/auth/logout & returns to full-screen Login Gate) -->
+      <button type="button" id="btnHubLogout" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 hover:bg-[#D50A27] text-zinc-200 hover:text-white border border-zinc-700/80 hover:border-[#D50A27] transition whitespace-nowrap shrink-0" title="تسجيل الخروج">
+        🚪 خروج
+      </button>
+    </div>
+  </header>
+
+  <!-- STAGE 0: FULL-BLEED 100vw x 100dvh NATIVE VIEWPORT (Active when Logged Out OR Regular User) -->
+  <div id="nativeUserStage" class="flex-1 min-h-0 w-full h-full overflow-hidden bg-[#0B0D10]" style="width: 100%; height: 100%;">
+    <iframe
+      id="hubFrameNativeUser"
+      src="about:blank"
+      title="Boubyan Self-Service Portal"
+      class="border-0 bg-[#0E1013] block w-full h-full"
+      style="border: 0; width: 100%; height: 100%;"
+    ></iframe>
+  </div>
+
+  <!-- STAGE 0B: FULL-WIDTH 100% x 100% ADMIN CONTROL PLATFORM STAGE (Default active tab when Admin logs in) -->
+  <div id="adminStage" class="hub-hidden-important hidden flex-1 min-h-0 w-full h-full overflow-hidden bg-[#0B0D10]">
+    <iframe
+      id="hubFrameAdmin"
+      src="about:blank"
+      title="Boubyan Admin Control Platform"
+      class="border-0 bg-[#0E1013] block w-full h-full"
+      style="border: 0; width: 100%; height: 100%;"
+    ></iframe>
+  </div>
+
+  <!-- STAGE 1: SELF-SERVICE PORTAL LIVE_SCREEN / SPLIT / MOBILE / DESKTOP STAGE (Admin Studio) -->
+  <main id="builderStage" class="hub-hidden-important hidden flex-1 min-h-0 w-full overflow-hidden flex items-stretch gap-3 px-3 py-2 bg-[#0B0D10]">
+    <!-- LIVE 1600x1200 ACTUAL E-PAPER SCREEN PANE (Default active alongside Mobile Builder) -->
+    <section id="liveScreenPane" class="flex-1 min-w-0 h-full flex flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-[#111318]">
+      <div class="h-[24px] shrink-0 px-3 bg-[#161920] border-b border-zinc-800/90 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="i18nLiveScreenHdr" class="font-semibold text-zinc-100 truncate">🖥️ الشاشة الحقيقية الحية (screen.html • 1600&times;1200 — تطبيق فوري 0ms)</span>
+          <span id="lblLiveScreenIdBadge" dir="ltr" class="px-1.5 py-0.5 rounded bg-[#D50A27]/20 border border-[#D50A27]/50 text-rose-200 font-mono font-semibold text-[10px] leading-none shrink-0">#101</span>
+          <span id="lblLiveScreenScaleBadge" dir="ltr" class="text-[10px] font-mono text-zinc-400 shrink-0"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btnReloadLiveScreen" class="text-[10.5px] text-zinc-400 hover:text-white transition" title="إعادة تحميل الشاشة الحية">↻ تحديث</button>
+          <a id="lnkOpenLiveScreen" href="./screen.html?id=101" target="_blank" rel="noopener" class="text-[10.5px] text-emerald-400 hover:text-emerald-300 transition">↗ فتح مستقل</a>
+        </div>
+      </div>
+      <div id="liveScreenViewport" dir="ltr" class="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#0C0E12]">
+        <div id="liveScreenSizer" dir="ltr" class="rounded-xl border-2 border-zinc-700/90 shadow-2xl bg-white" style="position: relative; flex-shrink: 0; overflow: hidden;">
+          <iframe
+            id="hubFrameLiveScreen"
+            src="about:blank"
+            title="Boubyan Actual 1600x1200 Live E-Paper Screen"
+            class="border-0 bg-white block"
+            style="position: absolute; top: 0; left: 0; width: 1600px; height: 1200px; transform-origin: top left;"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESKTOP PANE -->
+    <section id="desktopPane" class="hidden flex-1 min-w-0 h-full flex flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-[#111318]">
+      <div class="h-[24px] shrink-0 px-3 bg-[#161920] border-b border-zinc-800/90 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="i18nDesktopHdr" class="font-semibold text-zinc-200 truncate">🖥️ نسخة الكمبيوتر (Desktop &ge; 1280px — سحب وإفلات أو ضغطة واحدة)</span>
+          <span id="lblDesktopScaleBadge" dir="ltr" class="text-[10px] font-mono text-zinc-400 shrink-0"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btnReloadDesktop" class="text-[10.5px] text-zinc-400 hover:text-white transition" title="إعادة تحميل نسخة الكمبيوتر">↻ تحديث</button>
+          <a id="lnkOpenDesktop" href="./index.html" target="_blank" rel="noopener" class="text-[10.5px] text-emerald-400 hover:text-emerald-300 transition">↗ فتح مستقل</a>
+        </div>
+      </div>
+      <div id="desktopViewport" dir="ltr" class="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#0C0E12]">
+        <div id="desktopSizer" dir="ltr" style="position: relative; width: 100%; height: 100%; flex-shrink: 0; overflow: hidden;">
+          <iframe
+            id="hubFrameDesktop"
+            src="about:blank"
+            title="Boubyan Self-Service Portal — Desktop Preview"
+            class="border-0 bg-[#0E1013]"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-origin: top left;"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBILE PHONE BEZEL PANE -->
+    <section id="mobilePane" class="shrink-0 h-full flex flex-col items-center overflow-hidden rounded-xl border border-zinc-800/70 bg-[#101217] px-2.5 pb-1.5">
+      <div class="h-[24px] w-full shrink-0 flex items-center justify-between gap-2 text-[11px] border-b border-zinc-800/60 mb-1 px-1 min-w-0">
+        <span class="font-semibold text-zinc-200 truncate min-w-0">
+          <span id="i18nMobileHdrPrefix">📱 نسخة الموبايل (</span><span id="lblMobileDims" dir="ltr" class="text-amber-300 font-mono">390&times;844</span><span id="i18nMobileHdrSuffix"> — بدون سكرول)</span>
+        </span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="lblMobileScaleBadge" dir="ltr" class="text-[10px] font-mono text-zinc-400"></span>
+          <button type="button" id="btnReloadMobile" class="text-[10.5px] text-zinc-400 hover:text-white transition" title="إعادة تحميل نسخة الموبايل">↻</button>
+        </div>
+      </div>
+      <!-- Interactive QR Scan Simulator Bar (#101..#104) -->
+      <div id="mobileQrSimBar" class="h-[24px] w-full shrink-0 flex items-center justify-between gap-1.5 text-[10.5px] bg-zinc-900/90 border border-zinc-800/80 rounded-md px-2 mb-1 min-w-0">
+        <span id="i18nQrSimLbl" class="text-zinc-300 font-medium truncate">📷 تجربة مسح QR:</span>
+        <div class="inline-flex items-center gap-1 shrink-0" dir="ltr">
+          <button type="button" data-qr-scan="101" class="qr-scan-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-700 transition">#101</button>
+          <button type="button" data-qr-scan="102" class="qr-scan-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-700 transition">#102</button>
+          <button type="button" data-qr-scan="103" class="qr-scan-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-700 transition">#103</button>
+          <button type="button" data-qr-scan="104" class="qr-scan-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-700 transition">#104</button>
+        </div>
+      </div>
+      <div id="mobileViewportHost" dir="ltr" class="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
+        <div id="phoneSizer" dir="ltr" style="position: relative; flex-shrink: 0;">
+          <div id="phoneBezel" class="phone-titanium-bezel">
+            <div class="phone-dynamic-island" aria-hidden="true"></div>
+            <iframe
+              id="hubFrameMobile"
+              src="about:blank"
+              title="Boubyan Self-Service Portal — Mobile Preview"
+              class="phone-screen-iframe"
+              style="width: 390px; height: 844px;"
+            ></iframe>
+            <div class="phone-home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STAGE 2: FULL-BLEED 3D STUDIO / PROPORTIONAL 1600x1200 SCREEN PREVIEW STAGE -->
+  <div id="studioStage" dir="ltr" class="hidden flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden bg-[#0B0D10]">
+    <div id="studioSizer" dir="ltr" style="position: relative; width: 100%; height: 100%; flex-shrink: 0; overflow: hidden;">
+      <iframe
+        id="hubFrameStudio"
+        src="about:blank"
+        title="Boubyan 3D Studio &amp; E-Paper Kiosk Preview"
+        class="border-0 bg-[#0E1013] block"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform-origin: top left;"
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const VIRTUAL_DESKTOP_WIDTH = 1160;
+      const MIN_NATIVE_DESKTOP_WIDTH = 1060;
+      const BEZEL_PAD_W = 32; // 14px left + 14px right + 4px border
+      const BEZEL_PAD_H = 36; // 20px top + 12px bottom + 4px border
+
+      const HUB_I18N = {
+        ar: {
+          docTitle: "مركز معاينة بوبيان — منصة الأدمن والخدمة الذاتية والبوكس ثلاثي الأبعاد",
+          brand: "مركز معاينة بوبيان",
+          tabAdmin: "🛡️ منصة الأدمن والتحكم",
+          tabBuilder: "🎨 منصة الخدمة الذاتية",
+          tab3d: "📦 استوديو البوكس ثلاثي الأبعاد",
+          tabScreen: "🖥️ شاشة العرض (1600\u00D71200)",
+          modeLiveScreen: "📱 الموبايل + 🖥️ الشاشة الحية (1600\u00D71200)",
+          modeSplit: "🖥️ + 📱 كمبيوتر وموبايل",
+          modeMobilePrefix: "📱 موبايل",
+          modeDesktop: "🖥️ كمبيوتر كامل",
+          kioskBarLbl: "🖥️ شاشة المدير (1600\u00D71200 + باركود QR):",
+          openRawScreen: "↗ فتح 1600\u00D71200",
+          liveScreenHdr: "🖥️ الشاشة الحقيقية الحية (screen.html • 1600\u00D71200 — تطبيق فوري 0ms)",
+          desktopHdr: "🖥️ نسخة الكمبيوتر (Desktop \u2265 1280px — سحب وإفلات أو ضغطة واحدة)",
+          mobileHdrPrefix: "📱 نسخة الموبايل (",
+          mobileHdrSuffix: " — بدون سكرول)",
+          qrSimLbl: "📷 تجربة مسح QR:",
+          qrBtnTitlePrefix: "تجربة مسح باركود شاشة #",
+          reloadBtn: "↻ تحديث",
+          openTabLink: "↗ فتح مستقل",
+          reloadLiveTitle: "إعادة تحميل الشاشة الحية",
+          reloadDesktopTitle: "إعادة تحميل نسخة الكمبيوتر",
+          reloadMobileTitle: "إعادة تحميل نسخة الموبايل",
+          langBtn: "🌐 EN",
+          langBtnTitle: "Switch to English",
+          logoutBtn: "🚪 خروج",
+          logoutBtnTitle: "تسجيل الخروج",
+          nativeFrameTitle: "منصة بوبيان للخدمة الذاتية",
+          adminFrameTitle: "منصة الأدمن والتحكم — بنك بوبيان"
+        },
+        en: {
+          docTitle: "Boubyan Executive E-Paper & 3D Studio Hub — Admin & Self-Service",
+          brand: "Boubyan Preview Hub",
+          tabAdmin: "🛡️ Admin Control Platform",
+          tabBuilder: "🎨 Self-Service Platform",
+          tab3d: "📦 3D Enclosure Studio",
+          tabScreen: "🖥️ Live Screen Kiosk (1600\u00D71200)",
+          modeLiveScreen: "📱 Mobile + 🖥️ Live Screen (1600\u00D71200)",
+          modeSplit: "🖥️ + 📱 Desktop & Mobile",
+          modeMobilePrefix: "📱 Mobile",
+          modeDesktop: "🖥️ Full Desktop",
+          kioskBarLbl: "🖥️ Manager Screen (1600\u00D71200 + Setup QR):",
+          openRawScreen: "↗ Open 1600\u00D71200",
+          liveScreenHdr: "🖥️ Live Actual Screen (screen.html • 1600\u00D71200 — 0ms Auto-Apply)",
+          desktopHdr: "🖥️ Desktop Preview (\u2265 1280px — Drag & Drop or One-Tap)",
+          mobileHdrPrefix: "📱 Mobile Preview (",
+          mobileHdrSuffix: " — Zero Scroll)",
+          qrSimLbl: "📷 Simulate QR Scan:",
+          qrBtnTitlePrefix: "Simulate QR scan for Screen #",
+          reloadBtn: "↻ Refresh",
+          openTabLink: "↗ Open Tab",
+          reloadLiveTitle: "Reload Live Screen",
+          reloadDesktopTitle: "Reload Desktop Preview",
+          reloadMobileTitle: "Reload Mobile Preview",
+          langBtn: "🌐 عربي",
+          langBtnTitle: "Switch language",
+          logoutBtn: "🚪 Sign Out",
+          logoutBtnTitle: "Sign Out",
+          nativeFrameTitle: "Boubyan Self-Service Portal",
+          adminFrameTitle: "Boubyan Admin Control Platform"
+        }
+      };
+
+      const AUTH_USER_KEY = "boubyan_ss_auth_user_v1";
+      const AUTH_TOKEN_KEY = "boubyan_ss_auth_token_v1";
+
+      let hubLang = "ar";
+      let authUser = null;
+      let authToken = "";
+      let nativeFrameLoaded = false;
+      let adminFramesLoaded = false;
+      let lastRenderedIsAdmin = null;
+      let activeTab = "admin"; // Default active tab when Admin logs in: Full-width Admin Control Platform
+      let deviceMode = "live_screen"; // Default Builder tab mode: Mobile Builder + Live 1600x1200 Screen side-by-side
+      let phoneW = 390;
+      let phoneH = 844;
+      let scannedQrScreenId = "";
+      let activeKioskScreenId = "101";
+      let liveScreenId = "101";
+      let loadedLiveScreenId = "";
+      let cbCounter = 0;
+
+      function sanitizeScreenId(raw) {
+        const s = String(raw || "").trim();
+        return /^[a-zA-Z0-9_-]{1,48}$/.test(s) ? s : "";
+      }
+
+      function parseSafeAuthUser(raw) {
+        if (!raw) return null;
+        try {
+          const obj = typeof raw === "string" ? JSON.parse(raw) : raw;
+          if (obj && typeof obj === "object" && typeof obj.username === "string" && obj.username.trim()) {
+            return obj;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function isAdminSession() {
+        return Boolean(authUser && authUser.role === "admin");
+      }
+
+      function parseHubRequestedScreenId() {
+        const search = String((window.location && window.location.search) || "");
+        if (!search) return "";
+        try {
+          if (typeof URLSearchParams === "function") {
+            const qp = new URLSearchParams(search);
+            return sanitizeScreenId(qp.get("screen") || qp.get("id") || "");
+          }
+        } catch (_) {}
+        const m = search.match(/[?&](?:screen|id)=([^&#]+)/);
+        if (!m) return "";
+        try {
+          return sanitizeScreenId(decodeURIComponent(m[1].replace(/\+/g, " ")));
+        } catch (_) {
+          return sanitizeScreenId(m[1]);
+        }
+      }
+
+      try {
+        if (typeof localStorage !== "undefined" && localStorage) {
+          const savedUiLang = localStorage.getItem("boubyan_ss_uilang_v2");
+          if (savedUiLang === "en" || savedUiLang === "ar") hubLang = savedUiLang;
+          const savedActiveId = sanitizeScreenId(localStorage.getItem("boubyan_ss_active_id_v2"));
+          if (savedActiveId) liveScreenId = savedActiveId;
+          authToken = String(localStorage.getItem(AUTH_TOKEN_KEY) || "").trim();
+          authUser = parseSafeAuthUser(localStorage.getItem(AUTH_USER_KEY));
+        }
+      } catch (_) {}
+
+      function parseHubRequestedPlatform() {
+        const search = String((window.location && window.location.search) || "");
+        if (!search) return "";
+        let raw = "";
+        try {
+          if (typeof URLSearchParams === "function") {
+            const qp = new URLSearchParams(search);
+            raw = String(qp.get("platform") || "").trim().toLowerCase();
+          }
+        } catch (_) {}
+        if (!raw) {
+          const m = search.match(/[?&]platform=([^&#]+)/i);
+          if (m) raw = String(m[1] || "").trim().toLowerCase();
+        }
+        return (raw === "admin" || raw === "builder" || raw === "3d" || raw === "kiosk") ? raw : "";
+      }
+
+      const requestedUrlSid = parseHubRequestedScreenId();
+      if (requestedUrlSid) {
+        liveScreenId = requestedUrlSid;
+      }
+      const requestedUrlPlatform = parseHubRequestedPlatform();
+      if (requestedUrlPlatform) {
+        activeTab = requestedUrlPlatform;
+      }
+
+      const isLocalHost = (
+        window.location &&
+        (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+      );
+
+      function withCacheBust(baseUrl, forceBust) {
+        if (!isLocalHost && !forceBust) return baseUrl;
+        cbCounter += 1;
+        const sep = baseUrl.indexOf("?") >= 0 ? "&" : "?";
+        return baseUrl + sep + "_cb=" + Date.now() + "_" + cbCounter;
+      }
+
+      const hubHeader = document.getElementById("hubHeader");
+      const nativeUserStage = document.getElementById("nativeUserStage");
+      const hubFrameNativeUser = document.getElementById("hubFrameNativeUser");
+      const adminStage = document.getElementById("adminStage");
+      const hubFrameAdmin = document.getElementById("hubFrameAdmin");
+      const builderStage = document.getElementById("builderStage");
+      const studioStage = document.getElementById("studioStage");
+      const studioSizer = document.getElementById("studioSizer");
+      const deviceSwitcherGroup = document.getElementById("deviceSwitcherGroup");
+      const phonePresetsGroup = document.getElementById("phonePresetsGroup");
+      const screenPreviewGroup = document.getElementById("screenPreviewGroup");
+      const lblScreenKioskScale = document.getElementById("lblScreenKioskScale");
+      const lnkOpenRawScreen = document.getElementById("lnkOpenRawScreen");
+
+      const liveScreenPane = document.getElementById("liveScreenPane");
+      const liveScreenViewport = document.getElementById("liveScreenViewport");
+      const liveScreenSizer = document.getElementById("liveScreenSizer");
+      const hubFrameLiveScreen = document.getElementById("hubFrameLiveScreen");
+      const lblLiveScreenIdBadge = document.getElementById("lblLiveScreenIdBadge");
+      const lblLiveScreenScaleBadge = document.getElementById("lblLiveScreenScaleBadge");
+      const lnkOpenLiveScreen = document.getElementById("lnkOpenLiveScreen");
+
+      const desktopPane = document.getElementById("desktopPane");
+      const desktopViewport = document.getElementById("desktopViewport");
+      const desktopSizer = document.getElementById("desktopSizer");
+      const hubFrameDesktop = document.getElementById("hubFrameDesktop");
+      const lblDesktopScaleBadge = document.getElementById("lblDesktopScaleBadge");
+
+      const mobilePane = document.getElementById("mobilePane");
+      const mobileViewportHost = document.getElementById("mobileViewportHost");
+      const phoneSizer = document.getElementById("phoneSizer");
+      const phoneBezel = document.getElementById("phoneBezel");
+      const hubFrameMobile = document.getElementById("hubFrameMobile");
+      const hubFrameStudio = document.getElementById("hubFrameStudio");
+
+      const lblMobileDims = document.getElementById("lblMobileDims");
+      const btnMobileDimLabel = document.getElementById("btnMobileDimLabel");
+      const lblMobileScaleBadge = document.getElementById("lblMobileScaleBadge");
+
+      function setForceHidden(el, shouldHide) {
+        if (!el) return;
+        const hide = Boolean(shouldHide);
+        el.classList.toggle("hidden", hide);
+        el.classList.toggle("hub-hidden-important", hide);
+        el.setAttribute("aria-hidden", hide ? "true" : "false");
+        if (el.style) {
+          if (typeof el.style.setProperty === "function" && typeof el.style.removeProperty === "function") {
+            if (hide) el.style.setProperty("display", "none", "important");
+            else el.style.removeProperty("display");
+          } else {
+            el.style.display = hide ? "none" : "";
+          }
+        }
+      }
+
+      function buildNativeUserPortalUrl(forceBust) {
+        const reqSid = parseHubRequestedScreenId();
+        const base = reqSid
+          ? ("./index.html?screen=" + encodeURIComponent(reqSid))
+          : "./index.html";
+        return withCacheBust(base, Boolean(forceBust));
+      }
+
+      function syncLiveScreenId(rawId, forceReload) {
+        const sid = sanitizeScreenId(rawId);
+        if (!sid) return;
+        liveScreenId = sid;
+        if (lblLiveScreenIdBadge) lblLiveScreenIdBadge.textContent = "#" + sid;
+        if (lnkOpenLiveScreen) lnkOpenLiveScreen.href = "./screen.html?id=" + encodeURIComponent(sid);
+        if (!isAdminSession()) return;
+        if (forceReload || loadedLiveScreenId !== sid) {
+          loadedLiveScreenId = sid;
+          if (hubFrameLiveScreen) {
+            hubFrameLiveScreen.src = withCacheBust("./screen.html?id=" + encodeURIComponent(sid), Boolean(forceReload));
+          }
+        }
+      }
+
+      function ensureAdminFramesLoaded() {
+        if (adminFramesLoaded) return;
+        adminFramesLoaded = true;
+        loadedLiveScreenId = "";
+        if (hubFrameAdmin) {
+          hubFrameAdmin.src = withCacheBust("./index.html?platform=admin", isLocalHost);
+        }
+        syncLiveScreenId(liveScreenId, isLocalHost);
+        const reqSid = scannedQrScreenId || parseHubRequestedScreenId();
+        const mobBase = reqSid
+          ? ("./index.html?platform=builder&screen=" + encodeURIComponent(reqSid))
+          : "./index.html?platform=builder";
+        if (hubFrameDesktop) hubFrameDesktop.src = withCacheBust("./index.html?platform=builder", isLocalHost);
+        if (hubFrameMobile) hubFrameMobile.src = withCacheBust(mobBase, isLocalHost);
+        if (activeTab === "kiosk" && hubFrameStudio) {
+          hubFrameStudio.src = withCacheBust("./screen.html?id=" + encodeURIComponent(activeKioskScreenId), false);
+        } else if (activeTab === "3d" && hubFrameStudio) {
+          hubFrameStudio.src = withCacheBust("./studio_3d.html", false);
+        }
+      }
+
+      function unloadAdminFrames() {
+        if (!adminFramesLoaded) return;
+        adminFramesLoaded = false;
+        loadedLiveScreenId = "";
+        if (hubFrameAdmin) hubFrameAdmin.src = "about:blank";
+        if (hubFrameLiveScreen) hubFrameLiveScreen.src = "about:blank";
+        if (hubFrameDesktop) hubFrameDesktop.src = "about:blank";
+        if (hubFrameMobile) hubFrameMobile.src = "about:blank";
+        if (hubFrameStudio) hubFrameStudio.src = "about:blank";
+      }
+
+      function applyHubLanguage() {
+        const isAr = hubLang === "ar";
+        const t = HUB_I18N[isAr ? "ar" : "en"];
+        if (document.documentElement) {
+          document.documentElement.lang = isAr ? "ar" : "en";
+          document.documentElement.dir = isAr ? "rtl" : "ltr";
+        }
+        document.title = t.docTitle;
+        document.body.style.fontFamily = isAr
+          ? "'IBM Plex Sans Arabic', Tahoma, sans-serif"
+          : "'Montserrat', 'IBM Plex Sans Arabic', sans-serif";
+
+        const brandWrap = document.getElementById("hubBrandWrap");
+        if (brandWrap) {
+          brandWrap.className = isAr
+            ? "flex items-center gap-2 pl-2 border-l border-zinc-800"
+            : "flex items-center gap-2 pr-2 border-r border-zinc-800";
+        }
+
+        const setTxt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setTxt("i18nHubBrand", t.brand);
+        setTxt("btnTabAdmin", t.tabAdmin);
+        setTxt("btnTabBuilder", t.tabBuilder);
+        setTxt("btnTab3dStudio", t.tab3d);
+        setTxt("btnTabScreenPreview", t.tabScreen);
+        setTxt("btnModeLiveScreen", t.modeLiveScreen);
+        setTxt("btnModeSplit", t.modeSplit);
+        setTxt("i18nModeMobilePrefix", t.modeMobilePrefix);
+        setTxt("btnModeDesktop", t.modeDesktop);
+        setTxt("i18nKioskBarLbl", t.kioskBarLbl);
+        setTxt("lnkOpenRawScreen", t.openRawScreen);
+        setTxt("i18nLiveScreenHdr", t.liveScreenHdr);
+        setTxt("i18nDesktopHdr", t.desktopHdr);
+        setTxt("i18nMobileHdrPrefix", t.mobileHdrPrefix);
+        setTxt("i18nMobileHdrSuffix", t.mobileHdrSuffix);
+        setTxt("i18nQrSimLbl", t.qrSimLbl);
+        setTxt("btnReloadLiveScreen", t.reloadBtn);
+        setTxt("btnReloadDesktop", t.reloadBtn);
+        setTxt("lnkOpenLiveScreen", t.openTabLink);
+        setTxt("lnkOpenDesktop", t.openTabLink);
+
+        const btnReloadLive = document.getElementById("btnReloadLiveScreen");
+        if (btnReloadLive) { btnReloadLive.title = t.reloadLiveTitle; btnReloadLive.setAttribute("title", t.reloadLiveTitle); }
+        const btnReloadDesk = document.getElementById("btnReloadDesktop");
+        if (btnReloadDesk) { btnReloadDesk.title = t.reloadDesktopTitle; btnReloadDesk.setAttribute("title", t.reloadDesktopTitle); }
+        const btnReloadMob = document.getElementById("btnReloadMobile");
+        if (btnReloadMob) { btnReloadMob.title = t.reloadMobileTitle; btnReloadMob.setAttribute("title", t.reloadMobileTitle); }
+
+        const btnLang = document.getElementById("btnHubLang");
+        if (btnLang) {
+          btnLang.textContent = t.langBtn;
+          btnLang.title = t.langBtnTitle;
+          btnLang.setAttribute("title", t.langBtnTitle);
+        }
+
+        const btnLogout = document.getElementById("btnHubLogout");
+        if (btnLogout) {
+          btnLogout.textContent = t.logoutBtn;
+          btnLogout.title = t.logoutBtnTitle;
+          btnLogout.setAttribute("title", t.logoutBtnTitle);
+          btnLogout.setAttribute("aria-label", t.logoutBtnTitle);
+        }
+
+        if (hubFrameNativeUser) {
+          hubFrameNativeUser.title = t.nativeFrameTitle;
+          hubFrameNativeUser.setAttribute("title", t.nativeFrameTitle);
+        }
+
+        if (hubFrameAdmin) {
+          hubFrameAdmin.title = t.adminFrameTitle;
+          hubFrameAdmin.setAttribute("title", t.adminFrameTitle);
+        }
+
+        document.querySelectorAll(".qr-scan-btn").forEach((btn) => {
+          const sid = btn.getAttribute("data-qr-scan") || "";
+          const tip = t.qrBtnTitlePrefix + sid;
+          btn.title = tip;
+          btn.setAttribute("title", tip);
+        });
+      }
+
+      function updateControlStyles() {
+        document.querySelectorAll(".hub-btn").forEach((btn) => {
+          const isOn = btn.getAttribute("data-tab") === activeTab;
+          btn.className = isOn
+            ? "hub-btn px-2.5 py-1 rounded-lg text-[11.5px] font-semibold bg-[#D50A27] text-white transition whitespace-nowrap"
+            : "hub-btn px-2.5 py-1 rounded-lg text-[11.5px] font-normal bg-zinc-800/90 text-zinc-200 hover:bg-zinc-700 transition whitespace-nowrap";
+        });
+
+        const isAdmin = isAdminSession();
+        const isTabAdmin = activeTab === "admin";
+        const isBuilder = activeTab === "builder";
+        const isScreenPreview = activeTab === "kiosk";
+        const isStudioOrKiosk = (activeTab === "3d" || activeTab === "kiosk");
+        deviceSwitcherGroup.classList.toggle("hidden", !isBuilder);
+        screenPreviewGroup.classList.toggle("hidden", !isScreenPreview);
+
+        document.querySelectorAll(".qr-scan-btn").forEach((btn) => {
+          const isOn = btn.getAttribute("data-qr-scan") === scannedQrScreenId;
+          btn.className = isOn
+            ? "qr-scan-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#D50A27] text-white transition"
+            : "qr-scan-btn px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-700 transition";
+        });
+
+        document.querySelectorAll(".screen-id-btn").forEach((btn) => {
+          const isOn = btn.getAttribute("data-screen-id") === activeKioskScreenId;
+          btn.className = isOn
+            ? "screen-id-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-[#D50A27] text-white transition"
+            : "screen-id-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition";
+        });
+        if (lnkOpenRawScreen) {
+          lnkOpenRawScreen.href = "./screen.html?id=" + encodeURIComponent(activeKioskScreenId);
+        }
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          const isOn = btn.getAttribute("data-mode") === deviceMode;
+          btn.className = isOn
+            ? "mode-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#D50A27] text-white transition whitespace-nowrap"
+            : "mode-btn px-2.5 py-1 rounded-md text-[11px] font-normal text-zinc-300 hover:text-white hover:bg-zinc-800 transition whitespace-nowrap";
+        });
+
+        const showPhonePresets = isBuilder && (deviceMode === "live_screen" || deviceMode === "split" || deviceMode === "mobile");
+        phonePresetsGroup.classList.toggle("hidden", !showPhonePresets);
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          const w = parseInt(btn.getAttribute("data-w"), 10);
+          const h = parseInt(btn.getAttribute("data-h"), 10);
+          const isOn = w === phoneW && h === phoneH;
+          btn.className = isOn
+            ? "preset-btn px-2 py-1 rounded-md text-[10.5px] font-semibold bg-zinc-700 text-white transition whitespace-nowrap"
+            : "preset-btn px-2 py-1 rounded-md text-[10.5px] font-normal text-zinc-400 hover:text-white transition whitespace-nowrap";
+        });
+
+        const dimText = phoneW + "\u00D7" + phoneH;
+        lblMobileDims.textContent = dimText;
+        btnMobileDimLabel.textContent = dimText;
+
+        if (!isAdmin) {
+          setForceHidden(hubHeader, true);
+          setForceHidden(adminStage, true);
+          setForceHidden(builderStage, true);
+          setForceHidden(studioStage, true);
+          setForceHidden(nativeUserStage, false);
+          return;
+        }
+
+        setForceHidden(nativeUserStage, true);
+        setForceHidden(hubHeader, false);
+        setForceHidden(adminStage, !isTabAdmin);
+        setForceHidden(builderStage, !isBuilder);
+        setForceHidden(studioStage, !isStudioOrKiosk);
+
+        if (!isBuilder) return;
+
+        if (deviceMode === "live_screen") {
+          liveScreenPane.classList.remove("hidden");
+          desktopPane.classList.add("hidden");
+          mobilePane.classList.remove("hidden");
+          mobilePane.classList.remove("flex-1", "w-full");
+          mobilePane.classList.add("shrink-0");
+        } else if (deviceMode === "split") {
+          liveScreenPane.classList.add("hidden");
+          desktopPane.classList.remove("hidden");
+          mobilePane.classList.remove("hidden");
+          mobilePane.classList.remove("flex-1", "w-full");
+          mobilePane.classList.add("shrink-0");
+        } else if (deviceMode === "mobile") {
+          liveScreenPane.classList.add("hidden");
+          desktopPane.classList.add("hidden");
+          mobilePane.classList.remove("hidden", "shrink-0");
+          mobilePane.classList.add("flex-1", "w-full");
+          mobilePane.style.width = "";
+        } else {
+          liveScreenPane.classList.add("hidden");
+          desktopPane.classList.remove("hidden");
+          mobilePane.classList.add("hidden");
+        }
+      }
+
+      function updateStageScaling() {
+        if (!isAdminSession()) {
+          if (nativeUserStage) {
+            nativeUserStage.style.width = "100%";
+            nativeUserStage.style.height = "100%";
+          }
+          if (hubFrameNativeUser) {
+            hubFrameNativeUser.style.width = "100%";
+            hubFrameNativeUser.style.height = "100%";
+          }
+          return;
+        }
+        if (activeTab === "admin") {
+          if (adminStage) {
+            adminStage.style.width = "100%";
+            adminStage.style.height = "100%";
+          }
+          if (hubFrameAdmin) {
+            hubFrameAdmin.style.width = "100%";
+            hubFrameAdmin.style.height = "100%";
+          }
+          return;
+        }
+        if (activeTab !== "builder") {
+          const isScreenPreview = activeTab === "kiosk";
+          if (isScreenPreview) {
+            const stW = Math.max(320, (studioStage.clientWidth || 1280) - 24);
+            const stH = Math.max(240, (studioStage.clientHeight || 720) - 20);
+            const kScale = Math.min(1, stW / 1600, stH / 1200);
+            const kW = Math.round(1600 * kScale);
+            const kH = Math.round(1200 * kScale);
+            studioSizer.style.width = kW + "px";
+            studioSizer.style.height = kH + "px";
+            studioSizer.className = "rounded-xl border border-zinc-700/80 shadow-2xl bg-white";
+            hubFrameStudio.style.width = "1600px";
+            hubFrameStudio.style.height = "1200px";
+            hubFrameStudio.style.transform = "scale(" + kScale.toFixed(5) + ")";
+            if (lblScreenKioskScale) lblScreenKioskScale.textContent = "1600\u00D71200 (" + Math.round(kScale * 100) + "%)";
+          } else {
+            studioSizer.style.width = "100%";
+            studioSizer.style.height = "100%";
+            studioSizer.className = "";
+            hubFrameStudio.style.width = "100%";
+            hubFrameStudio.style.height = "100%";
+            hubFrameStudio.style.transform = "scale(1)";
+          }
+          return;
+        }
+
+        const stageRect = builderStage.getBoundingClientRect();
+        const stageInnerW = Math.max(320, stageRect.width - 24);
+        const isSideBySideMobile = (deviceMode === "live_screen" || deviceMode === "split");
+
+        // 1. Scale Mobile Phone Bezel (when in live_screen, split, or mobile mode)
+        if (isSideBySideMobile || deviceMode === "mobile") {
+          const bezelUnscaledW = phoneW + BEZEL_PAD_W;
+          const bezelUnscaledH = phoneH + BEZEL_PAD_H;
+
+          hubFrameMobile.style.width = phoneW + "px";
+          hubFrameMobile.style.height = phoneH + "px";
+          phoneBezel.style.width = bezelUnscaledW + "px";
+          phoneBezel.style.height = bezelUnscaledH + "px";
+
+          const hostH = Math.max(180, mobileViewportHost.clientHeight - 4);
+          const availPaneW = isSideBySideMobile
+            ? Math.max(220, Math.min(bezelUnscaledW, Math.floor(stageInnerW * 0.38)))
+            : Math.max(220, mobileViewportHost.clientWidth - 8);
+
+          const phoneScale = Math.min(1, hostH / bezelUnscaledH, availPaneW / bezelUnscaledW);
+          const scaledW = Math.round(bezelUnscaledW * phoneScale);
+          const scaledH = Math.round(bezelUnscaledH * phoneScale);
+
+          phoneSizer.style.width = scaledW + "px";
+          phoneSizer.style.height = scaledH + "px";
+          phoneBezel.style.transform = "scale(" + phoneScale.toFixed(5) + ")";
+          lblMobileScaleBadge.textContent = Math.round(phoneScale * 100) + "%";
+
+          if (isSideBySideMobile) {
+            mobilePane.style.width = Math.max(280, scaledW + 24) + "px";
+          } else {
+            mobilePane.style.width = "";
+          }
+        }
+
+        // 2. Scale Live 1600x1200 Actual Screen Pane (proportional centered 4:3 E-Paper frame)
+        if (deviceMode === "live_screen") {
+          const fallbackW = Math.max(320, stageInnerW - (parseInt(mobilePane.style.width, 10) || 340));
+          const fallbackH = Math.max(240, (stageRect.height || 760) - 44);
+          const lvW = liveScreenViewport.clientWidth || fallbackW;
+          const lvH = liveScreenViewport.clientHeight || fallbackH;
+          const padW = Math.max(240, lvW - 20);
+          const padH = Math.max(180, lvH - 20);
+          const lScale = Math.min(1, padW / 1600, padH / 1200);
+          const lW = Math.round(1600 * lScale);
+          const lH = Math.round(1200 * lScale);
+
+          liveScreenSizer.style.width = lW + "px";
+          liveScreenSizer.style.height = lH + "px";
+          hubFrameLiveScreen.style.width = "1600px";
+          hubFrameLiveScreen.style.height = "1200px";
+          hubFrameLiveScreen.style.transform = "scale(" + lScale.toFixed(5) + ")";
+          if (lblLiveScreenScaleBadge) {
+            lblLiveScreenScaleBadge.textContent = "1600\u00D71200 (" + Math.round(lScale * 100) + "%)";
+          }
+        }
+
+        // 3. Scale Desktop Pane (virtual 1160 x [720..840] monitor box when availW < 1060px; native 100% when >= 1060px)
+        if (deviceMode === "split" || deviceMode === "desktop") {
+          const availW = desktopViewport.clientWidth;
+          const availH = desktopViewport.clientHeight;
+          if (availW > 0 && availH > 0) {
+            if (availW < MIN_NATIVE_DESKTOP_WIDTH) {
+              const padW = Math.max(240, availW - 12);
+              const padH = Math.max(200, availH - 12);
+              const virtualH = Math.min(840, Math.max(720, Math.round(padH / (padW / VIRTUAL_DESKTOP_WIDTH))));
+              const dScale = Math.min(padW / VIRTUAL_DESKTOP_WIDTH, padH / virtualH);
+              const scaledDeskW = Math.round(VIRTUAL_DESKTOP_WIDTH * dScale);
+              const scaledDeskH = Math.round(virtualH * dScale);
+
+              desktopSizer.style.width = scaledDeskW + "px";
+              desktopSizer.style.height = scaledDeskH + "px";
+              desktopSizer.className = "rounded-xl border border-zinc-700/80 shadow-2xl bg-[#0E1013]";
+              hubFrameDesktop.style.width = VIRTUAL_DESKTOP_WIDTH + "px";
+              hubFrameDesktop.style.height = virtualH + "px";
+              hubFrameDesktop.style.transform = "scale(" + dScale.toFixed(5) + ")";
+              lblDesktopScaleBadge.textContent = VIRTUAL_DESKTOP_WIDTH + "\u00D7" + virtualH + " (" + Math.round(dScale * 100) + "%)";
+            } else {
+              desktopSizer.style.width = "100%";
+              desktopSizer.style.height = "100%";
+              desktopSizer.className = "";
+              hubFrameDesktop.style.width = "100%";
+              hubFrameDesktop.style.height = "100%";
+              hubFrameDesktop.style.transform = "scale(1)";
+              lblDesktopScaleBadge.textContent = availW + "\u00D7" + availH + " (100%)";
+            }
+          }
+        }
+      }
+
+      let rafPending = false;
+      function scheduleScaling() {
+        if (rafPending) return;
+        rafPending = true;
+        window.requestAnimationFrame(() => {
+          rafPending = false;
+          updateStageScaling();
+        });
+      }
+
+      function switchHubWorkspaceTab(nextTab, fromBroadcast) {
+        if (!nextTab) return;
+        const changed = nextTab !== activeTab;
+        activeTab = nextTab;
+        if (!isAdminSession()) {
+          updateControlStyles();
+          return;
+        }
+        if (activeTab === "admin" || activeTab === "builder") {
+          if (hubFrameStudio && hubFrameStudio.src !== "about:blank") {
+            hubFrameStudio.src = "about:blank";
+          }
+          updateControlStyles();
+          scheduleScaling();
+          if (!fromBroadcast && liveHubChannel) {
+            try {
+              liveHubChannel.postMessage({
+                type: "switch_platform",
+                platform: activeTab,
+                ts: Date.now()
+              });
+            } catch (_) {}
+          }
+        } else if (activeTab === "kiosk") {
+          updateControlStyles();
+          if (changed || !hubFrameStudio || hubFrameStudio.src === "about:blank") {
+            hubFrameStudio.src = withCacheBust("./screen.html?id=" + encodeURIComponent(activeKioskScreenId), false);
+          }
+          scheduleScaling();
+        } else if (activeTab === "3d") {
+          updateControlStyles();
+          if (changed || !hubFrameStudio || hubFrameStudio.src === "about:blank") {
+            hubFrameStudio.src = withCacheBust("./studio_3d.html", false);
+          }
+          scheduleScaling();
+        }
+      }
+
+      // Workspace tab clicks (admin | builder | 3d | kiosk)
+      document.querySelectorAll(".hub-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextTab = btn.getAttribute("data-tab");
+          if (!nextTab || nextTab === activeTab) return;
+          switchHubWorkspaceTab(nextTab, false);
+        });
+      });
+
+      // Mobile QR scan simulator pills (#101..#104 -> ./index.html?platform=builder&screen=<id> + sync Live 1600x1200 Screen)
+      document.querySelectorAll(".qr-scan-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-qr-scan");
+          if (!sid) return;
+          scannedQrScreenId = sid;
+          syncLiveScreenId(sid, false);
+          updateControlStyles();
+          if (isAdminSession()) {
+            hubFrameMobile.src = withCacheBust("./index.html?platform=builder&screen=" + encodeURIComponent(sid), true);
+          }
+        });
+      });
+
+      // 1600x1200 Screen Preview selector pills (#101..#104 -> ./screen.html?id=<id>)
+      document.querySelectorAll(".screen-id-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.getAttribute("data-screen-id");
+          if (!sid) return;
+          activeKioskScreenId = sid;
+          const tabBtn = document.getElementById("btnTabScreenPreview");
+          if (tabBtn) tabBtn.setAttribute("data-src", "./screen.html?id=" + encodeURIComponent(sid));
+          activeTab = "kiosk";
+          updateControlStyles();
+          if (isAdminSession()) {
+            hubFrameStudio.src = withCacheBust("./screen.html?id=" + encodeURIComponent(sid), true);
+            scheduleScaling();
+          }
+        });
+      });
+
+      // Device mode clicks (split | mobile | desktop)
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextMode = btn.getAttribute("data-mode");
+          if (!nextMode || nextMode === deviceMode) return;
+          deviceMode = nextMode;
+          updateControlStyles();
+          scheduleScaling();
+        });
+      });
+
+      // Phone size preset clicks (390x844 | 375x667 | 430x932)
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const w = parseInt(btn.getAttribute("data-w"), 10);
+          const h = parseInt(btn.getAttribute("data-h"), 10);
+          if (!w || !h) return;
+          phoneW = w;
+          phoneH = h;
+          updateControlStyles();
+          scheduleScaling();
+        });
+      });
+
+      // Quick iframe cache-busted reload buttons
+      document.getElementById("btnReloadLiveScreen").addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        syncLiveScreenId(liveScreenId, true);
+      });
+      document.getElementById("btnReloadDesktop").addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        hubFrameDesktop.src = withCacheBust("./index.html?platform=builder", true);
+      });
+      document.getElementById("btnReloadMobile").addEventListener("click", () => {
+        if (!isAdminSession()) return;
+        const reqSid = scannedQrScreenId || parseHubRequestedScreenId();
+        const targetMobileUrl = reqSid
+          ? ("./index.html?platform=builder&screen=" + encodeURIComponent(reqSid))
+          : "./index.html?platform=builder";
+        hubFrameMobile.src = withCacheBust(targetMobileUrl, true);
+      });
+
+      function canValidateServerSession() {
+        try {
+          const loc = window.location;
+          if (!loc) return false;
+          const proto = String(loc.protocol || "");
+          if (proto && proto !== "http:" && proto !== "https:") return false;
+          const host = String(loc.hostname || "").toLowerCase();
+          if (!host || host.endsWith("github.io")) return false;
+          return typeof fetch === "function";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function clearStoredAuthKeys() {
+        try {
+          if (typeof localStorage !== "undefined" && localStorage) {
+            if (typeof localStorage.removeItem === "function") {
+              localStorage.removeItem(AUTH_TOKEN_KEY);
+              localStorage.removeItem(AUTH_USER_KEY);
+            } else {
+              localStorage.setItem(AUTH_TOKEN_KEY, "");
+              localStorage.setItem(AUTH_USER_KEY, "");
+            }
+          }
+        } catch (_) {}
+      }
+
+      function applyAuthModeLayout(forceReloadNative) {
+        const isAdmin = isAdminSession();
+        const wasNonAdmin = lastRenderedIsAdmin === false;
+        const modeChanged = lastRenderedIsAdmin !== isAdmin;
+        lastRenderedIsAdmin = isAdmin;
+
+        if (!isAdmin) {
+          unloadAdminFrames();
+          updateControlStyles();
+          if (hubFrameNativeUser && (!nativeFrameLoaded || forceReloadNative || modeChanged)) {
+            nativeFrameLoaded = true;
+            hubFrameNativeUser.src = buildNativeUserPortalUrl(Boolean(forceReloadNative || isLocalHost));
+          }
+          updateStageScaling();
+          return;
+        }
+
+        if (wasNonAdmin && !requestedUrlPlatform) {
+          activeTab = "admin";
+        }
+        if (nativeFrameLoaded || (hubFrameNativeUser && hubFrameNativeUser.src && hubFrameNativeUser.src !== "about:blank")) {
+          nativeFrameLoaded = false;
+          if (hubFrameNativeUser) hubFrameNativeUser.src = "about:blank";
+        }
+        try {
+          if (typeof localStorage !== "undefined" && localStorage) {
+            const latestSid = sanitizeScreenId(localStorage.getItem("boubyan_ss_active_id_v2"));
+            if (latestSid) liveScreenId = latestSid;
+          }
+        } catch (_) {}
+        ensureAdminFramesLoaded();
+        updateControlStyles();
+        updateStageScaling();
+        scheduleScaling();
+      }
+
+      async function validateStoredTokenWithServer(tokenToCheck) {
+        const tok = String(tokenToCheck || "").trim();
+        if (!tok || !canValidateServerSession()) return;
+        try {
+          const resp = await fetch("./api/auth/me", {
+            method: "GET",
+            headers: { "Authorization": "Bearer " + tok },
+            cache: "no-store"
+          });
+          if (!resp) return;
+          if (resp.status === 401) {
+            if (authToken === tok) {
+              authUser = null;
+              authToken = "";
+              clearStoredAuthKeys();
+              if (liveHubChannel) {
+                try {
+                  liveHubChannel.postMessage({ type: "auth_state", user: null, token: "", ts: Date.now() });
+                } catch (_) {}
+              }
+              applyAuthModeLayout(true);
+            }
+            return;
+          }
+          if (resp.ok && typeof resp.json === "function") {
+            const data = await resp.json();
+            const srvUser = data && parseSafeAuthUser(data.user);
+            if (srvUser && authToken === tok) {
+              authUser = srvUser;
+              try {
+                if (typeof localStorage !== "undefined" && localStorage) {
+                  localStorage.setItem(AUTH_USER_KEY, JSON.stringify(srvUser));
+                }
+              } catch (_) {}
+              applyAuthModeLayout(false);
+            }
+          }
+        } catch (_) {}
+      }
+
+      // Follow active screen, UI language & auth role changes in 0ms
+      let liveHubChannel = null;
+      if (typeof BroadcastChannel === "function") {
+        try {
+          liveHubChannel = new BroadcastChannel("boubyan_live_screen_v1");
+          liveHubChannel.onmessage = (ev) => {
+            const msg = ev && ev.data;
+            if (!msg) return;
+            if (msg.type === "auth_state") {
+              authUser = parseSafeAuthUser(msg.user);
+              authToken = typeof msg.token === "string" ? msg.token.trim() : "";
+              if (!authUser) authToken = "";
+              applyAuthModeLayout(false);
+              return;
+            }
+            if (msg.type === "switch_platform") {
+              if (!isAdminSession()) return;
+              const nextPlat = String(msg.platform || "").trim().toLowerCase();
+              if (nextPlat === "admin" || nextPlat === "builder" || nextPlat === "3d" || nextPlat === "kiosk") {
+                switchHubWorkspaceTab(nextPlat, true);
+              }
+              return;
+            }
+            if (msg.type === "ui_lang") {
+              const nextLang = msg.uiLang === "en" ? "en" : (msg.uiLang === "ar" ? "ar" : "");
+              if (nextLang && nextLang !== hubLang) {
+                hubLang = nextLang;
+                applyHubLanguage();
+                updateControlStyles();
+                scheduleScaling();
+              }
+              return;
+            }
+            if (msg.type !== "active_screen" && msg.type !== "screen_update") return;
+            if (!msg.screenId) return;
+            syncLiveScreenId(msg.screenId, false);
+          };
+        } catch (_) {}
+      }
+
+      document.getElementById("btnHubLang").addEventListener("click", () => {
+        hubLang = hubLang === "ar" ? "en" : "ar";
+        try {
+          if (typeof localStorage !== "undefined" && localStorage) {
+            localStorage.setItem("boubyan_ss_uilang_v2", hubLang);
+          }
+        } catch (_) {}
+        applyHubLanguage();
+        updateControlStyles();
+        scheduleScaling();
+        if (liveHubChannel) {
+          try {
+            liveHubChannel.postMessage({ type: "ui_lang", uiLang: hubLang, ts: Date.now() });
+          } catch (_) {}
+        }
+      });
+
+      document.getElementById("btnHubLogout").addEventListener("click", () => {
+        const prevToken = authToken;
+        authUser = null;
+        authToken = "";
+        clearStoredAuthKeys();
+        if (canValidateServerSession()) {
+          try {
+            const headers = prevToken ? { "Authorization": "Bearer " + prevToken } : {};
+            Promise.resolve(fetch("./api/auth/logout", {
+              method: "POST",
+              headers: headers,
+              cache: "no-store"
+            })).catch(() => {});
+          } catch (_) {}
+        }
+        if (liveHubChannel) {
+          try {
+            liveHubChannel.postMessage({ type: "auth_state", user: null, token: "", ts: Date.now() });
+          } catch (_) {}
+        }
+        applyAuthModeLayout(true);
+      });
+
+      window.addEventListener("storage", (ev) => {
+        if (!ev) return;
+        if (ev.key === AUTH_USER_KEY) {
+          const rawUser = ev.newValue !== undefined
+            ? ev.newValue
+            : ((typeof localStorage !== "undefined" && localStorage) ? localStorage.getItem(AUTH_USER_KEY) : null);
+          authUser = parseSafeAuthUser(rawUser);
+          try {
+            if (typeof localStorage !== "undefined" && localStorage) {
+              authToken = String(localStorage.getItem(AUTH_TOKEN_KEY) || "").trim();
+            }
+          } catch (_) {}
+          if (!authUser) authToken = "";
+          applyAuthModeLayout(false);
+          return;
+        }
+        if (ev.key === AUTH_TOKEN_KEY) {
+          const nextTok = String(ev.newValue !== undefined
+            ? (ev.newValue || "")
+            : ((typeof localStorage !== "undefined" && localStorage) ? (localStorage.getItem(AUTH_TOKEN_KEY) || "") : "")
+          ).trim();
+          authToken = nextTok;
+          if (!nextTok) {
+            authUser = null;
+          } else {
+            try {
+              if (typeof localStorage !== "undefined" && localStorage) {
+                const storedU = parseSafeAuthUser(localStorage.getItem(AUTH_USER_KEY));
+                if (storedU) authUser = storedU;
+              }
+            } catch (_) {}
+          }
+          applyAuthModeLayout(false);
+          return;
+        }
+        if (!ev.key) {
+          try {
+            if (typeof localStorage !== "undefined" && localStorage) {
+              authToken = String(localStorage.getItem(AUTH_TOKEN_KEY) || "").trim();
+              authUser = parseSafeAuthUser(localStorage.getItem(AUTH_USER_KEY));
+            } else {
+              authToken = "";
+              authUser = null;
+            }
+          } catch (_) {
+            authToken = "";
+            authUser = null;
+          }
+          applyAuthModeLayout(false);
+        }
+        if (ev.key === "boubyan_ss_active_id_v2" && ev.newValue) {
+          syncLiveScreenId(ev.newValue, false);
+        } else if (ev.key === "boubyan_ss_uilang_v2" || !ev.key) {
+          let rawLang = ev.newValue;
+          if (!rawLang) {
+            try { rawLang = localStorage && localStorage.getItem("boubyan_ss_uilang_v2"); } catch (_) {}
+          }
+          const nextLang = rawLang === "en" ? "en" : (rawLang === "ar" ? "ar" : "");
+          if (nextLang && nextLang !== hubLang) {
+            hubLang = nextLang;
+            applyHubLanguage();
+            updateControlStyles();
+            scheduleScaling();
+          }
+        }
+      });
+
+      window.addEventListener("resize", scheduleScaling);
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(scheduleScaling);
+        if (nativeUserStage) ro.observe(nativeUserStage);
+        if (adminStage) ro.observe(adminStage);
+        ro.observe(builderStage);
+        ro.observe(studioStage);
+        ro.observe(liveScreenViewport);
+        ro.observe(desktopViewport);
+        ro.observe(mobileViewportHost);
+      }
+
+      applyHubLanguage();
+      applyAuthModeLayout(false);
+      if (authToken) {
+        validateStoredTokenWithServer(authToken);
+      }
+    })();
+  </script>
+</body>
+</html>

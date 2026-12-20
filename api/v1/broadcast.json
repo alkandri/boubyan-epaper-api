@@ -1,0 +1,21 @@
+{
+  "active": false,
+  "id": "bc_1797673744058",
+  "mode": "hero",
+  "screens": [
+    "*"
+  ],
+  "kickerAr": "تعميم الإدارة التنفيذية",
+  "kickerEn": "EXECUTIVE BROADCAST",
+  "titleAr": "",
+  "titleEn": "",
+  "bigVal": "",
+  "pillAr": "تعميم رسمي",
+  "pillEn": "OFFICIAL",
+  "bodyAr": "",
+  "bodyEn": "",
+  "durationMinutes": 60,
+  "startedAt": 0,
+  "expiresAt": 0,
+  "author": "admin"
+}
