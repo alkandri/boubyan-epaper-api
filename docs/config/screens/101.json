@@ -11,10 +11,10 @@
     "slot1": "feed_ai_breakthrough",
     "slot2": "feed_islamic_fintech",
     "card": "card_exec_qr",
-    "footer": "foot_kuwait_weather"
+    "footer": "foot_global_clocks"
   },
   "refreshMinutes": 60,
   "custom": {},
   "refresh_minutes": 60,
-  "updatedAt": 1797760090731
+  "updatedAt": 1797761278991
 }
