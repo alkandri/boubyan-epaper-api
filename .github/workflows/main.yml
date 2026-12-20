@@ -47,6 +47,11 @@ jobs:
             npx --yes playwright@1.49.0 screenshot --wait-for-timeout=1500 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png" \
               || npx --yes playwright@1.49.0 screenshot --wait-for-timeout=2500 --viewport-size=1600,1200 "http://127.0.0.1:8765/screen.html?id=${SID}&sensecraft=1" "docs/screens/${SID}.png"
           done
+          if [ -f docs/screens/101.png ]; then
+            cp -f docs/screens/101.png docs/live_screen_sensecraft_1600x1200.png
+            cp -f docs/screens/101.png docs/live_screen_1600x1200.png
+            cp -f docs/screens/101.png docs/screens/bu-saud.png
+          fi
 
       - name: Commit Updated Live Feeds & Manager Screen PNGs
         shell: bash
@@ -56,6 +61,11 @@ jobs:
           cp -a api/v1/. /tmp/boubyan_sync_out/api/v1/
           cp -a docs/api/v1/. /tmp/boubyan_sync_out/docs/api/v1/
           cp -a docs/screens/. /tmp/boubyan_sync_out/docs/screens/
+          for lp in live_screen_sensecraft_1600x1200.png live_screen_1600x1200.png; do
+            if [ -f "docs/${lp}" ]; then
+              cp -f "docs/${lp}" "/tmp/boubyan_sync_out/docs/${lp}"
+            fi
+          done
 
           git config user.name "Boubyan AI & Data Bot"
           git config user.email "actions@github.com"
@@ -69,6 +79,12 @@ jobs:
             cp -a /tmp/boubyan_sync_out/docs/api/v1/. docs/api/v1/
             cp -a /tmp/boubyan_sync_out/docs/screens/. docs/screens/
             git add -A api/v1/ docs/api/v1/ docs/screens/
+            for lp in live_screen_sensecraft_1600x1200.png live_screen_1600x1200.png; do
+              if [ -f "/tmp/boubyan_sync_out/docs/${lp}" ]; then
+                cp -f "/tmp/boubyan_sync_out/docs/${lp}" "docs/${lp}"
+                git add "docs/${lp}"
+              fi
+            done
             if git diff --staged --quiet; then
               echo "No feed or screenshot changes to commit."
               PUSHED=1

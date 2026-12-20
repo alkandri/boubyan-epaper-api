@@ -2884,7 +2884,8 @@
           ssoAddMapBtn: "+ إضافة ربط",
           ssoSaveCfgBtn: "💾 حفظ إعدادات SSO",
           ssoSavedToast: "✓ تم حفظ إعدادات الدخول الموحد SSO بنجاح",
-          ssoMapErrDomain: "يجب أن ينتهي البريد بالنطاق المعتمد @"
+          ssoMapErrDomain: "يجب أن ينتهي البريد بالنطاق المعتمد @",
+          cloudSyncErrToast: "⚠️ تعذّر الحفظ على GitHub — تحقق من صلاحية التوكن Contents: Read & write"
         },
         en: {
           appTitleShort: "Boubyan Screens",
@@ -3237,7 +3238,8 @@
           ssoAddMapBtn: "+ Add Mapping",
           ssoSaveCfgBtn: "💾 Save SSO Settings",
           ssoSavedToast: "✓ Enterprise SSO settings saved",
-          ssoMapErrDomain: "Email must match allowed domain @"
+          ssoMapErrDomain: "Email must match allowed domain @",
+          cloudSyncErrToast: "⚠️ GitHub sync failed — verify token Contents: Read & write permission"
         }
       };
 
@@ -3411,9 +3413,20 @@
           while (pendingCloudSnapshots[sid]) {
             const snap = pendingCloudSnapshots[sid];
             delete pendingCloudSnapshots[sid];
+            setLiveSyncBadgeState("saving");
+            let ok = false;
             try {
-              await pushScreenSnapshotToGithub(snap);
-            } catch (_) {}
+              const res = await pushScreenSnapshotToGithub(snap);
+              ok = Boolean(res && res.ok);
+            } catch (_) {
+              ok = false;
+            }
+            if (ok) {
+              setLiveSyncBadgeState("applied");
+            } else {
+              setLiveSyncBadgeState("idle");
+              showToast(UI_I18N[uiLang].cloudSyncErrToast);
+            }
           }
         } finally {
           inFlightCloudSaves[sid] = false;
@@ -3445,7 +3458,7 @@
           cloudDebounceTimers[sid] = setTimeout(() => {
             delete cloudDebounceTimers[sid];
             flushCloudSaveQueue(sid);
-          }, 1200);
+          }, immediateSave ? 250 : 1200);
         }
       }
 
@@ -9084,33 +9097,95 @@
         } catch (_) {}
       }
 
+      async function fetchNewestRemoteScreenJson(sid) {
+        if (typeof fetch !== "function" || !sid) return null;
+        const enc = encodeURIComponent(sid);
+        const now = Date.now();
+        const urls = ["./config/screens/" + enc + ".json?t=" + now];
+        let isGhPages = false;
+        try {
+          isGhPages = /\.github\.io$/i.test(String((window.location && window.location.hostname) || ""));
+        } catch (_) {}
+        if (isGhPages) {
+          const repoSlug = String((cloudCfg && cloudCfg.ghRepo) || "alkandri/boubyan-epaper-api").trim() || "alkandri/boubyan-epaper-api";
+          urls.push("https://raw.githubusercontent.com/" + repoSlug + "/main/docs/config/screens/" + enc + ".json?t=" + now);
+        }
+        let best = null;
+        let bestTs = -1;
+        await Promise.all(urls.map(async (u, idx) => {
+          try {
+            const resp = idx === 0 ? await fetch(u, { cache: "no-store" }) : await fetch(u);
+            if (resp && resp.ok) {
+              const p = await resp.json();
+              if (p && typeof p === "object" && p.slots) {
+                const ts = Number(p.updatedAt) || 0;
+                if (!best || ts > bestTs) {
+                  best = p;
+                  bestTs = ts;
+                }
+              }
+            }
+          } catch (_) {}
+        }));
+        return best;
+      }
+
       async function fetchDeepLinkedScreenConfig(targetId, wasMissing, hadSavedBefore) {
         if (!targetId) return;
         try {
-          const resp = await fetch("./config/screens/" + encodeURIComponent(targetId) + ".json?t=" + Date.now(), { cache: "no-store" });
-          if (resp && resp.ok) {
-            const remoteProf = await resp.json();
-            if (remoteProf && typeof remoteProf === "object" && remoteProf.slots) {
-              const idx = screens.findIndex((s) => s.id === targetId);
-              const localTs = idx >= 0 ? Number(screens[idx].updatedAt || 0) : 0;
-              const remoteTs = Number(remoteProf.updatedAt || 0);
-              if (wasMissing || !hadSavedBefore || (remoteTs > 0 && remoteTs > localTs)) {
-                const norm = normalizeRemoteScreenProfile(remoteProf, targetId);
-                if (idx >= 0) screens[idx] = norm;
-                else screens.push(norm);
-                if (wasMissing || remoteTs > localTs) savePersistedState({ skipActiveId: true });
-                if (activeScreenId === targetId) {
-                  updateDocumentTitle();
-                  renderManagerSelect();
-                  renderEpaperPreview();
-                  renderWidgetCatalog();
-                  renderFleetGrid();
-                  broadcastActiveScreen();
-                }
+          const remoteProf = await fetchNewestRemoteScreenJson(targetId);
+          if (remoteProf && typeof remoteProf === "object" && remoteProf.slots) {
+            const idx = screens.findIndex((s) => s.id === targetId);
+            const localTs = idx >= 0 ? Number(screens[idx].updatedAt || 0) : 0;
+            const remoteTs = Number(remoteProf.updatedAt || 0);
+            if (wasMissing || !hadSavedBefore || (remoteTs > 0 && remoteTs > localTs)) {
+              const norm = normalizeRemoteScreenProfile(remoteProf, targetId);
+              if (idx >= 0) screens[idx] = norm;
+              else screens.push(norm);
+              if (wasMissing || remoteTs > localTs) savePersistedState({ skipActiveId: true });
+              if (activeScreenId === targetId) {
+                updateDocumentTitle();
+                renderManagerSelect();
+                renderEpaperPreview();
+                renderWidgetCatalog();
+                renderFleetGrid();
+                broadcastActiveScreen();
               }
             }
           }
         } catch (_) {}
+      }
+
+      async function syncRemoteScreensOnBoot() {
+        if (typeof fetch !== "function") return;
+        const ids = screens.map((s) => s && s.id).filter(Boolean);
+        let anyUpdated = false;
+        await Promise.all(ids.map(async (sid) => {
+          const remoteProf = await fetchNewestRemoteScreenJson(sid);
+          if (!remoteProf) return;
+          const idx = screens.findIndex((x) => x.id === sid);
+          if (idx < 0) return;
+          const cur = screens[idx];
+          if (
+            Number(remoteProf.updatedAt) > Number(cur.updatedAt || 0) &&
+            !pendingCloudSnapshots[sid] &&
+            !pendingLocalSnapshots[sid] &&
+            !inFlightCloudSaves[sid] &&
+            !inFlightLocalSaves[sid]
+          ) {
+            screens[idx] = normalizeRemoteScreenProfile(remoteProf, sid);
+            anyUpdated = true;
+          }
+        }));
+        if (anyUpdated) {
+          savePersistedState({ skipActiveId: true });
+          updateDocumentTitle();
+          renderManagerSelect();
+          renderEpaperPreview();
+          renderWidgetCatalog();
+          renderFleetGrid();
+          broadcastActiveScreen();
+        }
       }
 
       loadPersistedState();
@@ -9153,6 +9228,7 @@
       loadInitialBroadcastState().then(() => scheduleBroadcastExpiryTimer());
       broadcastActiveScreen();
       loadLiveDashboardFeed();
+      syncRemoteScreensOnBoot();
     })();
   </script>
 </body>

@@ -1490,6 +1490,7 @@
 
 
       const params = new URLSearchParams(window.location.search);
+      const isForceSensecraft = params.get("sensecraft") === "1" || Boolean(typeof window !== "undefined" && window && window.__BOUBYAN_DEFAULT_SENSECRAFT === true);
       const rawReqId = (params.get("id") || "101").trim();
       const reqId = /^[a-zA-Z0-9_-]{1,48}$/.test(rawReqId) ? rawReqId : "101";
 
@@ -1586,17 +1587,147 @@
       let feed = JSON.parse(JSON.stringify(DEFAULT_LIVE_FEED));
       let lastRemoteJson = "";
       let lastAppliedTs = 0;
+      let rawGithubPollTick = 0;
+
+      function decodeBase64Utf8(rawB64) {
+        const clean = String(rawB64 || "").replace(/\s+/g, "");
+        if (!clean) return "";
+        if (typeof Buffer === "function" && typeof Buffer.from === "function") {
+          return Buffer.from(clean, "base64").toString("utf8");
+        }
+        let bin = "";
+        if (typeof atob === "function") {
+          bin = atob(clean);
+        } else if (typeof window !== "undefined" && window && typeof window.atob === "function") {
+          bin = window.atob(clean);
+        } else {
+          const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+          let bits = 0, acc = 0;
+          for (let i = 0; i < clean.length; i++) {
+            const ch = clean[i];
+            if (ch === "=") break;
+            const idx = chars.indexOf(ch);
+            if (idx < 0) continue;
+            acc = (acc << 6) | idx;
+            bits += 6;
+            if (bits >= 8) {
+              bits -= 8;
+              bin += String.fromCharCode((acc >> bits) & 0xFF);
+            }
+          }
+        }
+        if (typeof TextDecoder === "function" && typeof Uint8Array === "function") {
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) & 0xFF;
+          return new TextDecoder("utf-8").decode(bytes);
+        }
+        try {
+          let esc = "";
+          for (let i = 0; i < bin.length; i++) {
+            esc += "%" + ("00" + (bin.charCodeAt(i) & 0xFF).toString(16)).slice(-2);
+          }
+          return decodeURIComponent(esc);
+        } catch (_) {
+          return bin;
+        }
+      }
+
+      async function fetchJsonWithTimeout(url, useNoStore) {
+        let timerId = null;
+        try {
+          const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+          if (ctrl && typeof setTimeout === "function") {
+            timerId = setTimeout(() => {
+              try { ctrl.abort(); } catch (_) {}
+            }, 2500);
+          }
+          const opts = {};
+          if (useNoStore) opts.cache = "no-store";
+          if (ctrl) opts.signal = ctrl.signal;
+          const r = Object.keys(opts).length > 0 ? await fetch(url, opts) : await fetch(url);
+          if (r && r.ok && typeof r.json === "function") {
+            return await r.json();
+          }
+        } catch (_) {
+        } finally {
+          if (timerId !== null && typeof clearTimeout === "function") {
+            clearTimeout(timerId);
+          }
+        }
+        return null;
+      }
+
+      async function fetchFreshestRemoteProfile(targetId, allowGithubApi) {
+        const cleanTarget = /^[a-zA-Z0-9_-]{1,48}$/.test(String(targetId || "")) ? String(targetId) : "101";
+        const idsToCheck = cleanTarget === "bu-saud" ? ["bu-saud", "101"] : [cleanTarget];
+        const isGithubIo = Boolean(
+          typeof window !== "undefined" &&
+          window &&
+          window.location &&
+          /\.github\.io$/i.test(String(window.location.hostname || ""))
+        );
+        const includeRaw = isGithubIo && (Boolean(allowGithubApi) || (rawGithubPollTick++ % 3 === 0));
+        const includeApi = isGithubIo && Boolean(allowGithubApi);
+        const now = Date.now();
+        const tasks = [];
+
+        idsToCheck.forEach((cid) => {
+          const encId = encodeURIComponent(cid);
+          tasks.push(
+            fetchJsonWithTimeout("./config/screens/" + encId + ".json?t=" + now, true)
+              .then((p) => ({ prof: p, prio: 1 }))
+          );
+          if (includeRaw) {
+            tasks.push(
+              fetchJsonWithTimeout(
+                "https://raw.githubusercontent.com/alkandri/boubyan-epaper-api/main/docs/config/screens/" + encId + ".json?t=" + now,
+                true
+              ).then((p) => ({ prof: p, prio: 2 }))
+            );
+          }
+          if (includeApi) {
+            tasks.push(
+              fetchJsonWithTimeout(
+                "https://api.github.com/repos/alkandri/boubyan-epaper-api/contents/docs/config/screens/" + encId + ".json?ref=main",
+                true
+              ).then((j) => {
+                if (j && typeof j.content === "string") {
+                  try {
+                    const decoded = decodeBase64Utf8(j.content);
+                    const parsed = JSON.parse(decoded);
+                    return { prof: parsed, prio: 3 };
+                  } catch (_) {}
+                }
+                return { prof: null, prio: 3 };
+              })
+            );
+          }
+        });
+
+        const results = await Promise.all(tasks);
+        let bestProf = null;
+        let bestTs = -1;
+        let bestPrio = 0;
+        results.forEach((item) => {
+          const p = item && item.prof;
+          if (!p || typeof p !== "object" || !p.slots || typeof p.slots !== "object") return;
+          const ts = Number(p.updatedAt) || 0;
+          if (!bestProf || ts > bestTs || (ts === bestTs && item.prio > bestPrio)) {
+            bestProf = p;
+            bestTs = ts;
+            bestPrio = item.prio;
+          }
+        });
+        return bestProf;
+      }
 
       try {
-        const prResp = await fetch("./config/screens/" + encodeURIComponent(reqId) + ".json?t=" + Date.now(), { cache: "no-store" });
-        if (prResp.ok) {
-          const remoteProf = await prResp.json();
-          if (remoteProf && remoteProf.slots) {
-            lastRemoteJson = JSON.stringify(remoteProf);
-            profile = remoteProf;
-            if (!profile.id) profile.id = reqId;
-            lastAppliedTs = Number(profile.updatedAt) || 0;
-          }
+        const remoteProf = await fetchFreshestRemoteProfile(reqId, true);
+        if (remoteProf && remoteProf.slots) {
+          lastRemoteJson = JSON.stringify(remoteProf);
+          profile = remoteProf;
+          if (!profile.id) profile.id = reqId;
+          lastAppliedTs = Number(profile.updatedAt) || 0;
         }
       } catch (_) {}
 
@@ -1900,18 +2031,15 @@
         try {
           if (!hasExplicitUrlOverrides) {
             try {
-              const pr = await fetch("./config/screens/" + encodeURIComponent(reqId) + ".json?t=" + Date.now(), { cache: "no-store" });
-              if (pr && pr.ok) {
-                const remoteProf = await pr.json();
-                if (remoteProf && remoteProf.slots) {
-                  const serialized = JSON.stringify(remoteProf);
-                  const remoteTs = Number(remoteProf.updatedAt) || 0;
-                  if (serialized !== lastRemoteJson && remoteTs >= lastAppliedTs) {
-                    lastRemoteJson = serialized;
-                    if (remoteTs > lastAppliedTs) lastAppliedTs = remoteTs;
-                    profile = remoteProf;
-                    profile.id = reqId;
-                  }
+              const remoteProf = await fetchFreshestRemoteProfile(reqId, true);
+              if (remoteProf && remoteProf.slots) {
+                const serialized = JSON.stringify(remoteProf);
+                const remoteTs = Number(remoteProf.updatedAt) || 0;
+                if (serialized !== lastRemoteJson && remoteTs >= lastAppliedTs) {
+                  lastRemoteJson = serialized;
+                  if (remoteTs > lastAppliedTs) lastAppliedTs = remoteTs;
+                  profile = remoteProf;
+                  profile.id = reqId;
                 }
               }
             } catch (_) {}
@@ -1987,7 +2115,7 @@
         document.getElementById("scrTempNow").textContent = feed.temp_now;
         document.getElementById("scrCityLbl").textContent = isAr ? "الكويت" : "Kuwait";
 
-        if (params.get("sensecraft") === "1") {
+        if (isForceSensecraft) {
           if (batBoxEl) {
             batBoxEl.innerHTML =
               '<div class="w-[74px] h-[28px] rounded-md border border-dashed border-[#D9D9D9] bg-[#FAF9F7]"></div>';
@@ -2164,19 +2292,16 @@
             if (typeof document !== "undefined" && document && document.visibilityState === "hidden") return;
             pollBusy = true;
             try {
-              const r = await fetch("./config/screens/" + encodeURIComponent(reqId) + ".json?t=" + Date.now(), { cache: "no-store" });
-              if (r && r.ok) {
-                const remoteProf = await r.json();
-                if (remoteProf && remoteProf.slots) {
-                  const serialized = JSON.stringify(remoteProf);
-                  const remoteTs = Number(remoteProf.updatedAt) || 0;
-                  if (serialized !== lastRemoteJson && remoteTs >= lastAppliedTs) {
-                    lastRemoteJson = serialized;
-                    if (remoteTs > lastAppliedTs) lastAppliedTs = remoteTs;
-                    profile = remoteProf;
-                    profile.id = reqId;
-                    applyProfileToScreenDom(profile);
-                  }
+              const remoteProf = await fetchFreshestRemoteProfile(reqId, false);
+              if (remoteProf && remoteProf.slots) {
+                const serialized = JSON.stringify(remoteProf);
+                const remoteTs = Number(remoteProf.updatedAt) || 0;
+                if (serialized !== lastRemoteJson && remoteTs >= lastAppliedTs) {
+                  lastRemoteJson = serialized;
+                  if (remoteTs > lastAppliedTs) lastAppliedTs = remoteTs;
+                  profile = remoteProf;
+                  profile.id = reqId;
+                  applyProfileToScreenDom(profile);
                 }
               }
               await refreshLiveBroadcastState(true);
