@@ -5,7 +5,7 @@
   "groupTitleEn": "AI & DATA GROUP",
   "groupTitleAr": "مجموعة الذكاء الاصطناعي والبيانات",
   "screenLang": "en",
-  "theme": "red",
+  "theme": "private",
   "slots": {
     "hero": "hero_prayer_hijri",
     "slot1": "feed_islamic_fintech",
@@ -16,5 +16,5 @@
   "custom": {},
   "refreshMinutes": 60,
   "refresh_minutes": 60,
-  "updatedAt": 1797759921433
+  "updatedAt": 1797759931053
 }
