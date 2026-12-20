@@ -7,7 +7,7 @@
   "screenLang": "en",
   "theme": "red",
   "slots": {
-    "hero": "hero_frontier_ai",
+    "hero": "hero_prayer_hijri",
     "slot1": "feed_ai_breakthrough",
     "slot2": "feed_islamic_fintech",
     "card": "card_exec_qr",
@@ -16,5 +16,5 @@
   "refreshMinutes": 60,
   "custom": {},
   "refresh_minutes": 60,
-  "updatedAt": 1797761342414
+  "updatedAt": 1797761440057
 }
