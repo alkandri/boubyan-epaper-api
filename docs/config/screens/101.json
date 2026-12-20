@@ -7,23 +7,14 @@
   "screenLang": "en",
   "theme": "red",
   "slots": {
-    "hero": "hero_group_kpis",
-    "slot1": "feed_ai_breakthrough",
-    "slot2": "feed_ai_breakthrough",
+    "hero": "hero_prayer_hijri",
+    "slot1": "feed_islamic_fintech",
+    "slot2": "feed_islamic_fintech",
     "card": "card_exec_qr",
-    "footer": "foot_kwd_fx"
+    "footer": "foot_kuwait_weather"
   },
   "custom": {},
-  "updatedAt": 1797742328828,
-  "sizes": {
-    "hero": 100,
-    "slot1": 110,
-    "slot2": 100,
-    "card": 100,
-    "footer": 100
-  },
-  "custom_en": {},
-  "custom_ar": {},
   "refreshMinutes": 60,
-  "refresh_minutes": 60
+  "refresh_minutes": 60,
+  "updatedAt": 1797759921433
 }
