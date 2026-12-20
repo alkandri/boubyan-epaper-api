@@ -5,7 +5,7 @@
   "groupTitleEn": "AI & DATA GROUP",
   "groupTitleAr": "مجموعة الذكاء الاصطناعي والبيانات",
   "screenLang": "en",
-  "theme": "private",
+  "theme": "red",
   "slots": {
     "hero": "hero_group_kpis",
     "slot1": "feed_ai_breakthrough",
@@ -16,7 +16,7 @@
   "refreshMinutes": 60,
   "custom": {},
   "refresh_minutes": 60,
-  "updatedAt": 1797761785578,
+  "updatedAt": 1797761787102,
   "sizes": {
     "hero": 120,
     "slot1": 100,
