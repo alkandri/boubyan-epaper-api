@@ -7,7 +7,7 @@
   "screenLang": "en",
   "theme": "red",
   "slots": {
-    "hero": "hero_group_kpis",
+    "hero": "hero_frontier_ai",
     "slot1": "feed_ai_breakthrough",
     "slot2": "feed_islamic_fintech",
     "card": "card_exec_qr",
@@ -16,7 +16,7 @@
   "refreshMinutes": 5,
   "custom": {},
   "refresh_minutes": 5,
-  "updatedAt": 1797852752133,
+  "updatedAt": 1797852754555,
   "sizes": {
     "hero": 120,
     "slot1": 100,
