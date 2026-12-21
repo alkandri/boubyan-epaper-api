@@ -1,5 +1,5 @@
 {
-  "updated_at": "MON, 21 DEC 2026 01:01 AST",
+  "updated_at": "MON, 21 DEC 2026 04:44 AST",
   "date_en": "MON, 21 DEC 2026",
   "date_ar": "الإثنين، 21 ديسمبر 2026",
   "hijri_en": "12 RAJAB 1448 AH",
@@ -81,26 +81,26 @@
     "status": "live",
     "base": "KWD",
     "rates": {
-      "USD": "3.20",
+      "USD": "3.21",
       "GBP": "2.51",
       "EUR": "3.00",
-      "SAR": "12.01"
+      "SAR": "12.02"
     },
     "fallback_en": "Pending live sync",
     "fallback_ar": "بانتظار التحديث الحي"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1470H AGO",
+    "ai_breakthrough_age": "UPDATED 1474H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "500 Global Appoints Daif Alrajhi as Partner to Scale Saudi Arabia and MENA Investment Strategy",
-    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance.",
-    "executive_brief_ar": "منصات البيانات اللحظية ترفع كفاءة تخصيص المنتجات المصرفية مع أتمتة حوكمة النماذج الرقابية."
+    "fintech_ai": "Lloyds Banking Group Names Karl Reid Managing Director of Lending & Working Capital",
+    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "12°C",
+    "current_c": "11°C",
     "forecast_5day": [
       {
         "day": "MON",
