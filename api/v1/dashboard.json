@@ -1,5 +1,5 @@
 {
-  "updated_at": "MON, 21 DEC 2026 04:44 AST",
+  "updated_at": "MON, 21 DEC 2026 11:11 AST",
   "date_en": "MON, 21 DEC 2026",
   "date_ar": "الإثنين، 21 ديسمبر 2026",
   "hijri_en": "12 RAJAB 1448 AH",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "656"
+    "price_fils": "655"
   },
   "kwd_fx": {
     "status": "live",
@@ -91,21 +91,21 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1474H AGO",
+    "ai_breakthrough_age": "UPDATED 1481H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Lloyds Banking Group Names Karl Reid Managing Director of Lending & Working Capital",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "fintech_ai": "AMINA Bank Launches Regulated Tokenised Securities Platform with BlackRock and Franklin Templeton",
+    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
+    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "11°C",
+    "current_c": "14°C",
     "forecast_5day": [
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "17°/10°"
+        "high_low": "16°/10°"
       },
       {
         "day": "TUE",
