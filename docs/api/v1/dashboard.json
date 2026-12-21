@@ -1,5 +1,5 @@
 {
-  "updated_at": "MON, 21 DEC 2026 14:33 AST",
+  "updated_at": "MON, 21 DEC 2026 21:27 AST",
   "date_en": "MON, 21 DEC 2026",
   "date_ar": "الإثنين، 21 ديسمبر 2026",
   "hijri_en": "12 RAJAB 1448 AH",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1484H AGO",
+    "ai_breakthrough_age": "UPDATED 1491H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Bitget EU Secures MiCAR Authorization from Austrian FMA for European Expansion",
-    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
-    "executive_brief_ar": "المساعد الصوتي باللهجة الكويتية (مساعد) يعالج استفسارات العملاء على مدار الساعة دون انتظار."
+    "fintech_ai": "Brico Secures $13.5M Series A to Automate the Financial Licensing Maze",
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance.",
+    "executive_brief_ar": "منصات البيانات اللحظية ترفع كفاءة تخصيص المنتجات المصرفية مع أتمتة حوكمة النماذج الرقابية."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "17°C",
+    "current_c": "13°C",
     "forecast_5day": [
       {
         "day": "MON",
