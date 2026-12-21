@@ -9,14 +9,14 @@
   "slots": {
     "hero": "hero_frontier_ai",
     "slot1": "feed_islamic_fintech",
-    "slot2": "feed_islamic_fintech",
+    "slot2": "feed_boubyan_news",
     "card": "card_exec_qr",
     "footer": "foot_minimal_sync"
   },
   "refreshMinutes": 5,
   "custom": {},
   "refresh_minutes": 5,
-  "updatedAt": 1797852764997,
+  "updatedAt": 1797852768775,
   "sizes": {
     "hero": 120,
     "slot1": 100,
