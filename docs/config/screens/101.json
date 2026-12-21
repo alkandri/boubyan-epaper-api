@@ -13,10 +13,10 @@
     "card": "card_exec_qr",
     "footer": "foot_minimal_sync"
   },
-  "refreshMinutes": 60,
+  "refreshMinutes": 5,
   "custom": {},
-  "refresh_minutes": 60,
-  "updatedAt": 1797761787102,
+  "refresh_minutes": 5,
+  "updatedAt": 1797852751074,
   "sizes": {
     "hero": 120,
     "slot1": 100,
