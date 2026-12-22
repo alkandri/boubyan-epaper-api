@@ -1,9 +1,9 @@
 {
-  "updated_at": "MON, 21 DEC 2026 21:27 AST",
-  "date_en": "MON, 21 DEC 2026",
-  "date_ar": "الإثنين، 21 ديسمبر 2026",
-  "hijri_en": "12 RAJAB 1448 AH",
-  "hijri_ar": "12 رَجَب 1448 هـ",
+  "updated_at": "TUE, 22 DEC 2026 04:07 AST",
+  "date_en": "TUE, 22 DEC 2026",
+  "date_ar": "الثلاثاء، 22 ديسمبر 2026",
+  "hijri_en": "13 RAJAB 1448 AH",
+  "hijri_ar": "13 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "status": "cached",
@@ -14,52 +14,52 @@
   },
   "prayers": {
     "status": "live",
-    "hijri_kicker": "Kuwait City • 12 Rajab",
-    "hijri_kicker_en": "Kuwait City • 12 Rajab 1448",
-    "hijri_kicker_ar": "مدينة الكويت • 12 رَجَب 1448 هـ",
-    "sunrise": "06:38 AM",
-    "sunrise_en": "06:38 AM",
-    "sunrise_ar": "06:38 ص",
+    "hijri_kicker": "Kuwait City • 13 Rajab",
+    "hijri_kicker_en": "Kuwait City • 13 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 13 رَجَب 1448 هـ",
+    "sunrise": "06:39 AM",
+    "sunrise_en": "06:39 AM",
+    "sunrise_ar": "06:39 ص",
     "schedule": [
       {
         "name": "FAJR",
         "nameAr": "الفجر",
-        "time24": "05:13",
-        "disp": "05:13",
+        "time24": "05:14",
+        "disp": "05:14",
         "ampm": "AM",
         "ampmAr": "ص",
-        "full": "05:13 AM",
-        "fullAr": "05:13 ص"
+        "full": "05:14 AM",
+        "fullAr": "05:14 ص"
       },
       {
         "name": "DHUHR",
         "nameAr": "الظهر",
-        "time24": "11:46",
-        "disp": "11:46",
+        "time24": "11:47",
+        "disp": "11:47",
         "ampm": "AM",
         "ampmAr": "ص",
-        "full": "11:46 AM",
-        "fullAr": "11:46 ص"
+        "full": "11:47 AM",
+        "fullAr": "11:47 ص"
       },
       {
         "name": "ASR",
         "nameAr": "العصر",
-        "time24": "14:35",
-        "disp": "02:35",
+        "time24": "14:36",
+        "disp": "02:36",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "02:35 PM",
-        "fullAr": "02:35 م"
+        "full": "02:36 PM",
+        "fullAr": "02:36 م"
       },
       {
         "name": "MAGHRIB",
         "nameAr": "المغرب",
-        "time24": "16:54",
-        "disp": "04:54",
+        "time24": "16:55",
+        "disp": "04:55",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "04:54 PM",
-        "fullAr": "04:54 م"
+        "full": "04:55 PM",
+        "fullAr": "04:55 م"
       },
       {
         "name": "ISHA",
@@ -82,31 +82,26 @@
     "base": "KWD",
     "rates": {
       "USD": "3.21",
-      "GBP": "2.51",
+      "GBP": "2.52",
       "EUR": "3.00",
-      "SAR": "12.02"
+      "SAR": "12.04"
     },
     "fallback_en": "Pending live sync",
     "fallback_ar": "بانتظار التحديث الحي"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1491H AGO",
+    "ai_breakthrough_age": "UPDATED 1497H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Brico Secures $13.5M Series A to Automate the Financial Licensing Maze",
-    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance.",
-    "executive_brief_ar": "منصات البيانات اللحظية ترفع كفاءة تخصيص المنتجات المصرفية مع أتمتة حوكمة النماذج الرقابية."
+    "fintech_ai": "Hong Kong and Indonesia Launch Local Currency Framework and QR Payment Link",
+    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "13°C",
+    "current_c": "10°C",
     "forecast_5day": [
-      {
-        "day": "MON",
-        "dayAr": "الإثنين",
-        "high_low": "17°/10°"
-      },
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
@@ -126,6 +121,11 @@
         "day": "FRI",
         "dayAr": "الجمعة",
         "high_low": "18°/10°"
+      },
+      {
+        "day": "SAT",
+        "dayAr": "السبت",
+        "high_low": "19°/9°"
       }
     ]
   }
