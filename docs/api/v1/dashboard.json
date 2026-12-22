@@ -1,5 +1,5 @@
 {
-  "updated_at": "TUE, 22 DEC 2026 11:16 AST",
+  "updated_at": "TUE, 22 DEC 2026 19:23 AST",
   "date_en": "TUE, 22 DEC 2026",
   "date_ar": "الثلاثاء، 22 ديسمبر 2026",
   "hijri_en": "13 RAJAB 1448 AH",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "653"
+    "price_fils": "652"
   },
   "kwd_fx": {
     "status": "live",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1505H AGO",
+    "ai_breakthrough_age": "UPDATED 1513H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Swiss Life Asset Managers Debuts First ETFs on SIX Swiss Exchange",
+    "fintech_ai": "Blaaiz Acquires Knit to Unify Cross-Border Stablecoin Payments and Custody",
     "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
     "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "14°C",
+    "current_c": "13°C",
     "forecast_5day": [
       {
         "day": "TUE",
@@ -120,7 +120,7 @@
       {
         "day": "FRI",
         "dayAr": "الجمعة",
-        "high_low": "18°/10°"
+        "high_low": "18°/9°"
       },
       {
         "day": "SAT",
