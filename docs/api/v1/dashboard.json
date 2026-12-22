@@ -1,9 +1,9 @@
 {
-  "updated_at": "TUE, 22 DEC 2026 19:23 AST",
-  "date_en": "TUE, 22 DEC 2026",
-  "date_ar": "الثلاثاء، 22 ديسمبر 2026",
-  "hijri_en": "13 RAJAB 1448 AH",
-  "hijri_ar": "13 رَجَب 1448 هـ",
+  "updated_at": "WED, 23 DEC 2026 00:45 AST",
+  "date_en": "WED, 23 DEC 2026",
+  "date_ar": "الأربعاء، 23 ديسمبر 2026",
+  "hijri_en": "14 RAJAB 1448 AH",
+  "hijri_ar": "14 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "status": "cached",
@@ -14,9 +14,9 @@
   },
   "prayers": {
     "status": "live",
-    "hijri_kicker": "Kuwait City • 13 Rajab",
-    "hijri_kicker_en": "Kuwait City • 13 Rajab 1448",
-    "hijri_kicker_ar": "مدينة الكويت • 13 رَجَب 1448 هـ",
+    "hijri_kicker": "Kuwait City • 14 Rajab",
+    "hijri_kicker_en": "Kuwait City • 14 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 14 رَجَب 1448 هـ",
     "sunrise": "06:39 AM",
     "sunrise_en": "06:39 AM",
     "sunrise_ar": "06:39 ص",
@@ -64,12 +64,12 @@
       {
         "name": "ISHA",
         "nameAr": "العشاء",
-        "time24": "18:17",
-        "disp": "06:17",
+        "time24": "18:18",
+        "disp": "06:18",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "06:17 PM",
-        "fullAr": "06:17 م"
+        "full": "06:18 PM",
+        "fullAr": "06:18 م"
       }
     ]
   },
@@ -91,22 +91,17 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1513H AGO",
+    "ai_breakthrough_age": "UPDATED 1518H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Blaaiz Acquires Knit to Unify Cross-Border Stablecoin Payments and Custody",
-    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
-    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
+    "fintech_ai": "ZetaPeak Unveils Advanced Multi-Asset Trading Tools Following Successful Prototype Testing",
+    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "13°C",
+    "current_c": "10°C",
     "forecast_5day": [
-      {
-        "day": "TUE",
-        "dayAr": "الثلاثاء",
-        "high_low": "16°/9°"
-      },
       {
         "day": "WED",
         "dayAr": "الأربعاء",
@@ -126,6 +121,11 @@
         "day": "SAT",
         "dayAr": "السبت",
         "high_low": "19°/8°"
+      },
+      {
+        "day": "SUN",
+        "dayAr": "الأحد",
+        "high_low": "21°/11°"
       }
     ]
   }
