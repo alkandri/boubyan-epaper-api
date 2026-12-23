@@ -1,5 +1,5 @@
 {
-  "updated_at": "WED, 23 DEC 2026 00:45 AST",
+  "updated_at": "WED, 23 DEC 2026 04:53 AST",
   "date_en": "WED, 23 DEC 2026",
   "date_ar": "الأربعاء، 23 ديسمبر 2026",
   "hijri_en": "14 RAJAB 1448 AH",
@@ -81,26 +81,26 @@
     "status": "live",
     "base": "KWD",
     "rates": {
-      "USD": "3.21",
+      "USD": "3.20",
       "GBP": "2.52",
       "EUR": "3.00",
-      "SAR": "12.04"
+      "SAR": "12.01"
     },
     "fallback_en": "Pending live sync",
     "fallback_ar": "بانتظار التحديث الحي"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1518H AGO",
+    "ai_breakthrough_age": "UPDATED 1522H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "ZetaPeak Unveils Advanced Multi-Asset Trading Tools Following Successful Prototype Testing",
+    "fintech_ai": "Antler and Google for Startups Launch Landmark AI Partnership to Scale Global Startups",
     "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
     "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "10°C",
+    "current_c": "9°C",
     "forecast_5day": [
       {
         "day": "WED",
@@ -120,12 +120,12 @@
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "19°/8°"
+        "high_low": "18°/7°"
       },
       {
         "day": "SUN",
         "dayAr": "الأحد",
-        "high_low": "21°/11°"
+        "high_low": "22°/11°"
       }
     ]
   }
