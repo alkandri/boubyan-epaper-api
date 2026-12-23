@@ -1,5 +1,5 @@
 {
-  "updated_at": "WED, 23 DEC 2026 11:06 AST",
+  "updated_at": "WED, 23 DEC 2026 19:10 AST",
   "date_en": "WED, 23 DEC 2026",
   "date_ar": "الأربعاء، 23 ديسمبر 2026",
   "hijri_en": "14 RAJAB 1448 AH",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "650"
+    "price_fils": "652"
   },
   "kwd_fx": {
     "status": "live",
@@ -91,10 +91,10 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1528H AGO",
+    "ai_breakthrough_age": "UPDATED 1537H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "xfolio Integrates with HSBC to Streamline Real-Time Treasury and Cash Visibility",
+    "fintech_ai": "MeridianLink Unveils Top 5 Mortgage Lending Software Features to Drive Profitability in 2027",
     "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
     "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
@@ -110,7 +110,7 @@
       {
         "day": "THU",
         "dayAr": "الخميس",
-        "high_low": "18°/9°"
+        "high_low": "18°/8°"
       },
       {
         "day": "FRI",
@@ -120,12 +120,12 @@
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "19°/7°"
+        "high_low": "20°/7°"
       },
       {
         "day": "SUN",
         "dayAr": "الأحد",
-        "high_low": "22°/11°"
+        "high_low": "22°/12°"
       }
     ]
   }
