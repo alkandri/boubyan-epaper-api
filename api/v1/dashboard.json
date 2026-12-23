@@ -1,9 +1,9 @@
 {
-  "updated_at": "WED, 23 DEC 2026 19:10 AST",
-  "date_en": "WED, 23 DEC 2026",
-  "date_ar": "الأربعاء، 23 ديسمبر 2026",
-  "hijri_en": "14 RAJAB 1448 AH",
-  "hijri_ar": "14 رَجَب 1448 هـ",
+  "updated_at": "THU, 24 DEC 2026 00:44 AST",
+  "date_en": "THU, 24 DEC 2026",
+  "date_ar": "الخميس، 24 ديسمبر 2026",
+  "hijri_en": "15 RAJAB 1448 AH",
+  "hijri_ar": "15 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "status": "cached",
@@ -14,52 +14,52 @@
   },
   "prayers": {
     "status": "live",
-    "hijri_kicker": "Kuwait City • 14 Rajab",
-    "hijri_kicker_en": "Kuwait City • 14 Rajab 1448",
-    "hijri_kicker_ar": "مدينة الكويت • 14 رَجَب 1448 هـ",
-    "sunrise": "06:39 AM",
-    "sunrise_en": "06:39 AM",
-    "sunrise_ar": "06:39 ص",
+    "hijri_kicker": "Kuwait City • 15 Rajab",
+    "hijri_kicker_en": "Kuwait City • 15 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 15 رَجَب 1448 هـ",
+    "sunrise": "06:40 AM",
+    "sunrise_en": "06:40 AM",
+    "sunrise_ar": "06:40 ص",
     "schedule": [
       {
         "name": "FAJR",
         "nameAr": "الفجر",
-        "time24": "05:14",
-        "disp": "05:14",
+        "time24": "05:15",
+        "disp": "05:15",
         "ampm": "AM",
         "ampmAr": "ص",
-        "full": "05:14 AM",
-        "fullAr": "05:14 ص"
+        "full": "05:15 AM",
+        "fullAr": "05:15 ص"
       },
       {
         "name": "DHUHR",
         "nameAr": "الظهر",
-        "time24": "11:47",
-        "disp": "11:47",
+        "time24": "11:48",
+        "disp": "11:48",
         "ampm": "AM",
         "ampmAr": "ص",
-        "full": "11:47 AM",
-        "fullAr": "11:47 ص"
+        "full": "11:48 AM",
+        "fullAr": "11:48 ص"
       },
       {
         "name": "ASR",
         "nameAr": "العصر",
-        "time24": "14:36",
-        "disp": "02:36",
+        "time24": "14:37",
+        "disp": "02:37",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "02:36 PM",
-        "fullAr": "02:36 م"
+        "full": "02:37 PM",
+        "fullAr": "02:37 م"
       },
       {
         "name": "MAGHRIB",
         "nameAr": "المغرب",
-        "time24": "16:55",
-        "disp": "04:55",
+        "time24": "16:56",
+        "disp": "04:56",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "04:55 PM",
-        "fullAr": "04:55 م"
+        "full": "04:56 PM",
+        "fullAr": "04:56 م"
       },
       {
         "name": "ISHA",
@@ -91,22 +91,17 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1537H AGO",
+    "ai_breakthrough_age": "UPDATED 1542H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "MeridianLink Unveils Top 5 Mortgage Lending Software Features to Drive Profitability in 2027",
-    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
-    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
+    "fintech_ai": "Binance.US Advances Derivatives Strategy with Substantive CFTC Review for DCM and DCO Licenses",
+    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "14°C",
+    "current_c": "11°C",
     "forecast_5day": [
-      {
-        "day": "WED",
-        "dayAr": "الأربعاء",
-        "high_low": "17°/9°"
-      },
       {
         "day": "THU",
         "dayAr": "الخميس",
@@ -126,6 +121,11 @@
         "day": "SUN",
         "dayAr": "الأحد",
         "high_low": "22°/12°"
+      },
+      {
+        "day": "MON",
+        "dayAr": "الإثنين",
+        "high_low": "22°/13°"
       }
     ]
   }
