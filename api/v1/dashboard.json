@@ -1,5 +1,5 @@
 {
-  "updated_at": "WED, 23 DEC 2026 04:53 AST",
+  "updated_at": "WED, 23 DEC 2026 11:06 AST",
   "date_en": "WED, 23 DEC 2026",
   "date_ar": "الأربعاء، 23 ديسمبر 2026",
   "hijri_en": "14 RAJAB 1448 AH",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "652"
+    "price_fils": "650"
   },
   "kwd_fx": {
     "status": "live",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1522H AGO",
+    "ai_breakthrough_age": "UPDATED 1528H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Antler and Google for Startups Launch Landmark AI Partnership to Scale Global Startups",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "fintech_ai": "xfolio Integrates with HSBC to Streamline Real-Time Treasury and Cash Visibility",
+    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
+    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "9°C",
+    "current_c": "14°C",
     "forecast_5day": [
       {
         "day": "WED",
@@ -120,7 +120,7 @@
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "18°/7°"
+        "high_low": "19°/7°"
       },
       {
         "day": "SUN",
