@@ -1,5 +1,5 @@
 {
-  "updated_at": "THU, 24 DEC 2026 00:44 AST",
+  "updated_at": "THU, 24 DEC 2026 05:06 AST",
   "date_en": "THU, 24 DEC 2026",
   "date_ar": "الخميس، 24 ديسمبر 2026",
   "hijri_en": "15 RAJAB 1448 AH",
@@ -81,31 +81,31 @@
     "status": "live",
     "base": "KWD",
     "rates": {
-      "USD": "3.20",
+      "USD": "3.21",
       "GBP": "2.52",
       "EUR": "3.00",
-      "SAR": "12.01"
+      "SAR": "12.02"
     },
     "fallback_en": "Pending live sync",
     "fallback_ar": "بانتظار التحديث الحي"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1542H AGO",
+    "ai_breakthrough_age": "UPDATED 1546H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Binance.US Advances Derivatives Strategy with Substantive CFTC Review for DCM and DCO Licenses",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "fintech_ai": "IDnow CCO Alexander Franke Outlines 2027 Identity Verification Strategy",
+    "executive_brief": "Unified real-time feature stores lift personalized product conversion while automating CBK model governance.",
+    "executive_brief_ar": "منصات البيانات اللحظية ترفع كفاءة تخصيص المنتجات المصرفية مع أتمتة حوكمة النماذج الرقابية."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "11°C",
+    "current_c": "10°C",
     "forecast_5day": [
       {
         "day": "THU",
         "dayAr": "الخميس",
-        "high_low": "18°/8°"
+        "high_low": "18°/9°"
       },
       {
         "day": "FRI",
@@ -120,12 +120,12 @@
       {
         "day": "SUN",
         "dayAr": "الأحد",
-        "high_low": "22°/12°"
+        "high_low": "22°/11°"
       },
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "22°/13°"
+        "high_low": "22°/12°"
       }
     ]
   }
