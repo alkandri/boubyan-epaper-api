@@ -1,9 +1,9 @@
 {
-  "updated_at": "FRI, 25 DEC 2026 19:57 AST",
-  "date_en": "FRI, 25 DEC 2026",
-  "date_ar": "الجمعة، 25 ديسمبر 2026",
-  "hijri_en": "16 RAJAB 1448 AH",
-  "hijri_ar": "16 رَجَب 1448 هـ",
+  "updated_at": "SAT, 26 DEC 2026 00:49 AST",
+  "date_en": "SAT, 26 DEC 2026",
+  "date_ar": "السبت، 26 ديسمبر 2026",
+  "hijri_en": "17 RAJAB 1448 AH",
+  "hijri_ar": "17 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "status": "cached",
@@ -14,9 +14,9 @@
   },
   "prayers": {
     "status": "live",
-    "hijri_kicker": "Kuwait City • 16 Rajab",
-    "hijri_kicker_en": "Kuwait City • 16 Rajab 1448",
-    "hijri_kicker_ar": "مدينة الكويت • 16 رَجَب 1448 هـ",
+    "hijri_kicker": "Kuwait City • 17 Rajab",
+    "hijri_kicker_en": "Kuwait City • 17 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 17 رَجَب 1448 هـ",
     "sunrise": "06:40 AM",
     "sunrise_en": "06:40 AM",
     "sunrise_ar": "06:40 ص",
@@ -24,42 +24,42 @@
       {
         "name": "FAJR",
         "nameAr": "الفجر",
-        "time24": "05:15",
-        "disp": "05:15",
+        "time24": "05:16",
+        "disp": "05:16",
         "ampm": "AM",
         "ampmAr": "ص",
-        "full": "05:15 AM",
-        "fullAr": "05:15 ص"
+        "full": "05:16 AM",
+        "fullAr": "05:16 ص"
       },
       {
         "name": "DHUHR",
         "nameAr": "الظهر",
-        "time24": "11:48",
-        "disp": "11:48",
+        "time24": "11:49",
+        "disp": "11:49",
         "ampm": "AM",
         "ampmAr": "ص",
-        "full": "11:48 AM",
-        "fullAr": "11:48 ص"
+        "full": "11:49 AM",
+        "fullAr": "11:49 ص"
       },
       {
         "name": "ASR",
         "nameAr": "العصر",
-        "time24": "14:37",
-        "disp": "02:37",
+        "time24": "14:38",
+        "disp": "02:38",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "02:37 PM",
-        "fullAr": "02:37 م"
+        "full": "02:38 PM",
+        "fullAr": "02:38 م"
       },
       {
         "name": "MAGHRIB",
         "nameAr": "المغرب",
-        "time24": "16:56",
-        "disp": "04:56",
+        "time24": "16:57",
+        "disp": "04:57",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "04:56 PM",
-        "fullAr": "04:56 م"
+        "full": "04:57 PM",
+        "fullAr": "04:57 م"
       },
       {
         "name": "ISHA",
@@ -91,22 +91,17 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1585H AGO",
+    "ai_breakthrough_age": "UPDATED 1590H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Tether Assists Singapore Police Force in Recovering $3.84 Million Stolen Crypto in 6 Hours",
-    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
-    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
+    "fintech_ai": "AI-Driven Cyberattacks Force Banks to Scale Defense Spending",
+    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
+    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "14°C",
+    "current_c": "8°C",
     "forecast_5day": [
-      {
-        "day": "FRI",
-        "dayAr": "الجمعة",
-        "high_low": "18°/9°"
-      },
       {
         "day": "SAT",
         "dayAr": "السبت",
@@ -115,17 +110,22 @@
       {
         "day": "SUN",
         "dayAr": "الأحد",
-        "high_low": "22°/11°"
+        "high_low": "22°/12°"
       },
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "21°/15°"
+        "high_low": "20°/14°"
       },
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
         "high_low": "21°/14°"
+      },
+      {
+        "day": "WED",
+        "dayAr": "الأربعاء",
+        "high_low": "20°/13°"
       }
     ]
   }
