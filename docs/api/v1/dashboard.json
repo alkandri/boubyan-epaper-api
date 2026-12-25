@@ -1,5 +1,5 @@
 {
-  "updated_at": "FRI, 25 DEC 2026 12:43 AST",
+  "updated_at": "FRI, 25 DEC 2026 19:57 AST",
   "date_en": "FRI, 25 DEC 2026",
   "date_ar": "الجمعة، 25 ديسمبر 2026",
   "hijri_en": "16 RAJAB 1448 AH",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1578H AGO",
+    "ai_breakthrough_age": "UPDATED 1585H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "Tether Assists Singapore Police Force in Recovering $3.84 Million Stolen Crypto in 6 Hours",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
+    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "17°C",
+    "current_c": "14°C",
     "forecast_5day": [
       {
         "day": "FRI",
@@ -120,12 +120,12 @@
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "21°/14°"
+        "high_low": "21°/15°"
       },
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
-        "high_low": "21°/15°"
+        "high_low": "21°/14°"
       }
     ]
   }
