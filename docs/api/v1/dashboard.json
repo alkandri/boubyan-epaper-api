@@ -1,5 +1,5 @@
 {
-  "updated_at": "SAT, 26 DEC 2026 00:49 AST",
+  "updated_at": "SAT, 26 DEC 2026 04:57 AST",
   "date_en": "SAT, 26 DEC 2026",
   "date_ar": "السبت، 26 ديسمبر 2026",
   "hijri_en": "17 RAJAB 1448 AH",
@@ -82,16 +82,16 @@
     "base": "KWD",
     "rates": {
       "USD": "3.21",
-      "GBP": "2.52",
-      "EUR": "3.00",
-      "SAR": "12.04"
+      "GBP": "2.53",
+      "EUR": "3.01",
+      "SAR": "12.03"
     },
     "fallback_en": "Pending live sync",
     "fallback_ar": "بانتظار التحديث الحي"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1590H AGO",
+    "ai_breakthrough_age": "UPDATED 1594H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "AI-Driven Cyberattacks Force Banks to Scale Defense Spending",
@@ -105,7 +105,7 @@
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "21°/7°"
+        "high_low": "20°/7°"
       },
       {
         "day": "SUN",
