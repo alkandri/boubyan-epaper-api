@@ -1,9 +1,9 @@
 {
-  "updated_at": "SAT, 26 DEC 2026 22:50 AST",
-  "date_en": "SAT, 26 DEC 2026",
-  "date_ar": "السبت، 26 ديسمبر 2026",
-  "hijri_en": "17 RAJAB 1448 AH",
-  "hijri_ar": "17 رَجَب 1448 هـ",
+  "updated_at": "SUN, 27 DEC 2026 02:15 AST",
+  "date_en": "SUN, 27 DEC 2026",
+  "date_ar": "الأحد، 27 ديسمبر 2026",
+  "hijri_en": "18 RAJAB 1448 AH",
+  "hijri_ar": "18 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "status": "cached",
@@ -14,12 +14,12 @@
   },
   "prayers": {
     "status": "live",
-    "hijri_kicker": "Kuwait City • 17 Rajab",
-    "hijri_kicker_en": "Kuwait City • 17 Rajab 1448",
-    "hijri_kicker_ar": "مدينة الكويت • 17 رَجَب 1448 هـ",
-    "sunrise": "06:40 AM",
-    "sunrise_en": "06:40 AM",
-    "sunrise_ar": "06:40 ص",
+    "hijri_kicker": "Kuwait City • 18 Rajab",
+    "hijri_kicker_en": "Kuwait City • 18 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 18 رَجَب 1448 هـ",
+    "sunrise": "06:41 AM",
+    "sunrise_en": "06:41 AM",
+    "sunrise_ar": "06:41 ص",
     "schedule": [
       {
         "name": "FAJR",
@@ -44,12 +44,12 @@
       {
         "name": "ASR",
         "nameAr": "العصر",
-        "time24": "14:38",
-        "disp": "02:38",
+        "time24": "14:39",
+        "disp": "02:39",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "02:38 PM",
-        "fullAr": "02:38 م"
+        "full": "02:39 PM",
+        "fullAr": "02:39 م"
       },
       {
         "name": "MAGHRIB",
@@ -64,12 +64,12 @@
       {
         "name": "ISHA",
         "nameAr": "العشاء",
-        "time24": "18:19",
-        "disp": "06:19",
+        "time24": "18:20",
+        "disp": "06:20",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "06:19 PM",
-        "fullAr": "06:19 م"
+        "full": "06:20 PM",
+        "fullAr": "06:20 م"
       }
     ]
   },
@@ -91,7 +91,7 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1612H AGO",
+    "ai_breakthrough_age": "UPDATED 1616H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "AI-Driven Cyberattacks Force Banks to Scale Defense Spending",
@@ -100,32 +100,32 @@
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "14°C",
+    "current_c": "13°C",
     "forecast_5day": [
-      {
-        "day": "SAT",
-        "dayAr": "السبت",
-        "high_low": "20°/6°"
-      },
       {
         "day": "SUN",
         "dayAr": "الأحد",
-        "high_low": "22°/12°"
+        "high_low": "23°/12°"
       },
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "22°/14°"
+        "high_low": "20°/14°"
       },
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
-        "high_low": "21°/14°"
+        "high_low": "21°/15°"
       },
       {
         "day": "WED",
         "dayAr": "الأربعاء",
         "high_low": "20°/12°"
+      },
+      {
+        "day": "THU",
+        "dayAr": "الخميس",
+        "high_low": "18°/14°"
       }
     ]
   }
