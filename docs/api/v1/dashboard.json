@@ -1,9 +1,9 @@
 {
-  "updated_at": "SUN, 27 DEC 2026 20:13 AST",
-  "date_en": "SUN, 27 DEC 2026",
-  "date_ar": "الأحد، 27 ديسمبر 2026",
-  "hijri_en": "18 RAJAB 1448 AH",
-  "hijri_ar": "18 رَجَب 1448 هـ",
+  "updated_at": "MON, 28 DEC 2026 00:44 AST",
+  "date_en": "MON, 28 DEC 2026",
+  "date_ar": "الإثنين، 28 ديسمبر 2026",
+  "hijri_en": "19 RAJAB 1448 AH",
+  "hijri_ar": "19 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "status": "cached",
@@ -14,9 +14,9 @@
   },
   "prayers": {
     "status": "live",
-    "hijri_kicker": "Kuwait City • 18 Rajab",
-    "hijri_kicker_en": "Kuwait City • 18 Rajab 1448",
-    "hijri_kicker_ar": "مدينة الكويت • 18 رَجَب 1448 هـ",
+    "hijri_kicker": "Kuwait City • 19 Rajab",
+    "hijri_kicker_en": "Kuwait City • 19 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 19 رَجَب 1448 هـ",
     "sunrise": "06:41 AM",
     "sunrise_en": "06:41 AM",
     "sunrise_ar": "06:41 ص",
@@ -34,12 +34,12 @@
       {
         "name": "DHUHR",
         "nameAr": "الظهر",
-        "time24": "11:49",
-        "disp": "11:49",
+        "time24": "11:50",
+        "disp": "11:50",
         "ampm": "AM",
         "ampmAr": "ص",
-        "full": "11:49 AM",
-        "fullAr": "11:49 ص"
+        "full": "11:50 AM",
+        "fullAr": "11:50 ص"
       },
       {
         "name": "ASR",
@@ -54,12 +54,12 @@
       {
         "name": "MAGHRIB",
         "nameAr": "المغرب",
-        "time24": "16:57",
-        "disp": "04:57",
+        "time24": "16:58",
+        "disp": "04:58",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "04:57 PM",
-        "fullAr": "04:57 م"
+        "full": "04:58 PM",
+        "fullAr": "04:58 م"
       },
       {
         "name": "ISHA",
@@ -91,7 +91,7 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1634H AGO",
+    "ai_breakthrough_age": "UPDATED 1638H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "AI-Driven Cyberattacks Force Banks to Scale Defense Spending",
@@ -103,14 +103,9 @@
     "current_c": "16°C",
     "forecast_5day": [
       {
-        "day": "SUN",
-        "dayAr": "الأحد",
-        "high_low": "23°/12°"
-      },
-      {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "22°/14°"
+        "high_low": "21°/14°"
       },
       {
         "day": "TUE",
@@ -126,6 +121,11 @@
         "day": "THU",
         "dayAr": "الخميس",
         "high_low": "19°/14°"
+      },
+      {
+        "day": "FRI",
+        "dayAr": "الجمعة",
+        "high_low": "20°/12°"
       }
     ]
   }
