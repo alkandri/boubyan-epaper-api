@@ -1,5 +1,5 @@
 {
-  "updated_at": "SUN, 27 DEC 2026 02:15 AST",
+  "updated_at": "SUN, 27 DEC 2026 06:40 AST",
   "date_en": "SUN, 27 DEC 2026",
   "date_ar": "الأحد، 27 ديسمبر 2026",
   "hijri_en": "18 RAJAB 1448 AH",
@@ -44,12 +44,12 @@
       {
         "name": "ASR",
         "nameAr": "العصر",
-        "time24": "14:39",
-        "disp": "02:39",
+        "time24": "14:38",
+        "disp": "02:38",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "02:39 PM",
-        "fullAr": "02:39 م"
+        "full": "02:38 PM",
+        "fullAr": "02:38 م"
       },
       {
         "name": "MAGHRIB",
@@ -82,7 +82,7 @@
     "base": "KWD",
     "rates": {
       "USD": "3.21",
-      "GBP": "2.53",
+      "GBP": "2.52",
       "EUR": "3.01",
       "SAR": "12.03"
     },
@@ -91,7 +91,7 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1616H AGO",
+    "ai_breakthrough_age": "UPDATED 1620H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "AI-Driven Cyberattacks Force Banks to Scale Defense Spending",
@@ -100,12 +100,12 @@
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "13°C",
+    "current_c": "12°C",
     "forecast_5day": [
       {
         "day": "SUN",
         "dayAr": "الأحد",
-        "high_low": "23°/12°"
+        "high_low": "22°/12°"
       },
       {
         "day": "MON",
