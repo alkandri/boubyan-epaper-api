@@ -1,5 +1,5 @@
 {
-  "updated_at": "MON, 28 DEC 2026 00:44 AST",
+  "updated_at": "MON, 28 DEC 2026 04:51 AST",
   "date_en": "MON, 28 DEC 2026",
   "date_ar": "الإثنين، 28 ديسمبر 2026",
   "hijri_en": "19 RAJAB 1448 AH",
@@ -82,50 +82,50 @@
     "base": "KWD",
     "rates": {
       "USD": "3.21",
-      "GBP": "2.52",
-      "EUR": "3.01",
-      "SAR": "12.03"
+      "GBP": "2.51",
+      "EUR": "3.00",
+      "SAR": "12.05"
     },
     "fallback_en": "Pending live sync",
     "fallback_ar": "بانتظار التحديث الحي"
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1638H AGO",
+    "ai_breakthrough_age": "UPDATED 1642H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "AI-Driven Cyberattacks Force Banks to Scale Defense Spending",
+    "fintech_ai": "Ant Group Releases Ling-3.3-flash: A New Benchmark for Open-Source Multimodal AI Agents",
     "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
     "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "16°C",
+    "current_c": "15°C",
     "forecast_5day": [
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "21°/14°"
+        "high_low": "20°/14°"
       },
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
-        "high_low": "22°/14°"
+        "high_low": "21°/15°"
       },
       {
         "day": "WED",
         "dayAr": "الأربعاء",
-        "high_low": "20°/12°"
+        "high_low": "21°/13°"
       },
       {
         "day": "THU",
         "dayAr": "الخميس",
-        "high_low": "19°/14°"
+        "high_low": "18°/13°"
       },
       {
         "day": "FRI",
         "dayAr": "الجمعة",
-        "high_low": "20°/12°"
+        "high_low": "18°/12°"
       }
     ]
   }
