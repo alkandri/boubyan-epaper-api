@@ -1,5 +1,5 @@
 {
-  "updated_at": "MON, 28 DEC 2026 12:06 AST",
+  "updated_at": "MON, 28 DEC 2026 23:29 AST",
   "date_en": "MON, 28 DEC 2026",
   "date_ar": "الإثنين، 28 ديسمبر 2026",
   "hijri_en": "19 RAJAB 1448 AH",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "649"
+    "price_fils": "650"
   },
   "kwd_fx": {
     "status": "live",
@@ -91,15 +91,15 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1649H AGO",
+    "ai_breakthrough_age": "UPDATED 1661H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Thales and Cybersecurity Giants Prepare for Multibillion-Dollar Quantum Encryption Wave",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "fintech_ai": "Anchor Loans Closes $50 Million Production Facility for Chesapeake Homes to Fuel Real Estate Growth",
+    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
+    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
   "kuwait_weather": {
-    "status": "live",
+    "status": "cached",
     "current_c": "20°C",
     "forecast_5day": [
       {
