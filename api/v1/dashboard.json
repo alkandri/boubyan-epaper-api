@@ -1,5 +1,5 @@
 {
-  "updated_at": "TUE, 29 DEC 2026 06:21 AST",
+  "updated_at": "TUE, 29 DEC 2026 14:53 AST",
   "date_en": "TUE, 29 DEC 2026",
   "date_ar": "الثلاثاء، 29 ديسمبر 2026",
   "hijri_en": "20 RAJAB 1448 AH",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "650"
+    "price_fils": "651"
   },
   "kwd_fx": {
     "status": "live",
@@ -91,41 +91,41 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1668H AGO",
+    "ai_breakthrough_age": "UPDATED 1676H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Anchor Loans Closes $50 Million Production Facility for Chesapeake Homes to Fuel Real Estate Growth",
+    "fintech_ai": "Bybit 2026 Market Recap: Geopolitics, AI Shifts, and Record IPOs Defined the Year",
     "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
     "executive_brief_ar": "المساعد الصوتي باللهجة الكويتية (مساعد) يعالج استفسارات العملاء على مدار الساعة دون انتظار."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "16°C",
+    "current_c": "20°C",
     "forecast_5day": [
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
-        "high_low": "21°/15°"
+        "high_low": "22°/15°"
       },
       {
         "day": "WED",
         "dayAr": "الأربعاء",
-        "high_low": "20°/13°"
+        "high_low": "18°/13°"
       },
       {
         "day": "THU",
         "dayAr": "الخميس",
-        "high_low": "19°/14°"
+        "high_low": "20°/14°"
       },
       {
         "day": "FRI",
         "dayAr": "الجمعة",
-        "high_low": "19°/12°"
+        "high_low": "18°/11°"
       },
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "17°/10°"
+        "high_low": "16°/10°"
       }
     ]
   }
