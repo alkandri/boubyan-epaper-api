@@ -1,5 +1,5 @@
 {
-  "updated_at": "WED, 30 DEC 2026 04:03 AST",
+  "updated_at": "WED, 30 DEC 2026 11:51 AST",
   "date_en": "WED, 30 DEC 2026",
   "date_ar": "الأربعاء، 30 ديسمبر 2026",
   "hijri_en": "21 RAJAB 1448 AH",
@@ -91,21 +91,21 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1684H AGO",
+    "ai_breakthrough_age": "UPDATED 1697H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "Alpaca and Dunamu Partner to Revolutionize U.S. Equity Access for South Korean Investors",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "fintech_ai": "DWF Labs Deepens Commitment to TON Ecosystem with Multi-Million Dollar Infrastructure Investment",
+    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
+    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "14°C",
+    "current_c": "18°C",
     "forecast_5day": [
       {
         "day": "WED",
         "dayAr": "الأربعاء",
-        "high_low": "18°/14°"
+        "high_low": "19°/13°"
       },
       {
         "day": "THU",
@@ -125,7 +125,7 @@
       {
         "day": "SUN",
         "dayAr": "الأحد",
-        "high_low": "17°/9°"
+        "high_low": "16°/9°"
       }
     ]
   }
