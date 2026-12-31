@@ -1,5 +1,5 @@
 {
-  "updated_at": "THU, 31 DEC 2026 14:47 AST",
+  "updated_at": "THU, 31 DEC 2026 22:18 AST",
   "date_en": "THU, 31 DEC 2026",
   "date_ar": "الخميس، 31 ديسمبر 2026",
   "hijri_en": "22 RAJAB 1448 AH",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1724H AGO",
+    "ai_breakthrough_age": "UPDATED 1732H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "RBI Launches New Foreign Exchange Help Desks to Enhance Customer Service",
+    "fintech_ai": "Glance Secures Dual FSQS Certifications to Streamline Bank and Insurer Procurement",
     "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
     "executive_brief_ar": "المساعد الصوتي باللهجة الكويتية (مساعد) يعالج استفسارات العملاء على مدار الساعة دون انتظار."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "20°C",
+    "current_c": "15°C",
     "forecast_5day": [
       {
         "day": "THU",
@@ -115,7 +115,7 @@
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "17°/10°"
+        "high_low": "16°/10°"
       },
       {
         "day": "SUN",
@@ -125,7 +125,7 @@
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "13°/10°"
+        "high_low": "17°/11°"
       }
     ]
   }
