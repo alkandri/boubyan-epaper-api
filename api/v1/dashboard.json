@@ -1,16 +1,16 @@
 {
-  "updated_at": "THU, 31 DEC 2026 06:17 AST",
+  "updated_at": "THU, 31 DEC 2026 14:47 AST",
   "date_en": "THU, 31 DEC 2026",
   "date_ar": "الخميس، 31 ديسمبر 2026",
   "hijri_en": "22 RAJAB 1448 AH",
   "hijri_ar": "22 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
-    "status": "cached",
+    "status": "partial",
     "arena_leader_display": "Gemini 4",
     "arena_leader_full": "Gemini 4 Carbon",
-    "agentic_coding_display": "Claude 5.2",
-    "agentic_coding_full": "Claude Fable 5.2"
+    "agentic_coding_display": "Claude 5.6",
+    "agentic_coding_full": "Claude Opus 5.6"
   },
   "prayers": {
     "status": "live",
@@ -75,7 +75,7 @@
   },
   "boursa": {
     "status": "live",
-    "price_fils": "653"
+    "price_fils": "648"
   },
   "kwd_fx": {
     "status": "live",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1716H AGO",
+    "ai_breakthrough_age": "UPDATED 1724H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "HashKey Exchange Completes Major Cold Wallet Migration for Post-Quantum Security",
+    "fintech_ai": "RBI Launches New Foreign Exchange Help Desks to Enhance Customer Service",
     "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
     "executive_brief_ar": "المساعد الصوتي باللهجة الكويتية (مساعد) يعالج استفسارات العملاء على مدار الساعة دون انتظار."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "15°C",
+    "current_c": "20°C",
     "forecast_5day": [
       {
         "day": "THU",
@@ -125,7 +125,7 @@
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "14°/10°"
+        "high_low": "13°/10°"
       }
     ]
   }
