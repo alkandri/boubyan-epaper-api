@@ -1,5 +1,5 @@
 {
-  "updated_at": "FRI, 01 JAN 2027 12:05 AST",
+  "updated_at": "FRI, 01 JAN 2027 20:50 AST",
   "date_en": "FRI, 01 JAN 2027",
   "date_ar": "الجمعة، 1 يناير 2027",
   "hijri_en": "23 RAJAB 1448 AH",
@@ -44,12 +44,12 @@
       {
         "name": "ASR",
         "nameAr": "العصر",
-        "time24": "14:41",
-        "disp": "02:41",
+        "time24": "14:42",
+        "disp": "02:42",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "02:41 PM",
-        "fullAr": "02:41 م"
+        "full": "02:42 PM",
+        "fullAr": "02:42 م"
       },
       {
         "name": "MAGHRIB",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1745H AGO",
+    "ai_breakthrough_age": "UPDATED 1754H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
-    "fintech_ai": "How Navro Uses Irish EMI Licensing to Secure Global Payroll and Pension Payments",
+    "fintech_ai": "ByteBrite Launches AI-Powered Multi-Asset Trading Platform for Global Markets",
     "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
     "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "17°C",
+    "current_c": "14°C",
     "forecast_5day": [
       {
         "day": "FRI",
@@ -110,7 +110,7 @@
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "16°/10°"
+        "high_low": "17°/10°"
       },
       {
         "day": "SUN",
@@ -120,7 +120,7 @@
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "14°/11°"
+        "high_low": "14°/10°"
       },
       {
         "day": "TUE",
