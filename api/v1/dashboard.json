@@ -1,9 +1,9 @@
 {
-  "updated_at": "FRI, 01 JAN 2027 20:50 AST",
-  "date_en": "FRI, 01 JAN 2027",
-  "date_ar": "الجمعة، 1 يناير 2027",
-  "hijri_en": "23 RAJAB 1448 AH",
-  "hijri_ar": "23 رَجَب 1448 هـ",
+  "updated_at": "SAT, 02 JAN 2027 02:03 AST",
+  "date_en": "SAT, 02 JAN 2027",
+  "date_ar": "السبت، 2 يناير 2027",
+  "hijri_en": "24 RAJAB 1448 AH",
+  "hijri_ar": "24 رَجَب 1448 هـ",
   "qr_target_url": "https://www.bankboubyan.com/en/news/682615",
   "frontier_radar": {
     "status": "partial",
@@ -14,12 +14,12 @@
   },
   "prayers": {
     "status": "live",
-    "hijri_kicker": "Kuwait City • 23 Rajab",
-    "hijri_kicker_en": "Kuwait City • 23 Rajab 1448",
-    "hijri_kicker_ar": "مدينة الكويت • 23 رَجَب 1448 هـ",
-    "sunrise": "06:42 AM",
-    "sunrise_en": "06:42 AM",
-    "sunrise_ar": "06:42 ص",
+    "hijri_kicker": "Kuwait City • 24 Rajab",
+    "hijri_kicker_en": "Kuwait City • 24 Rajab 1448",
+    "hijri_kicker_ar": "مدينة الكويت • 24 رَجَب 1448 هـ",
+    "sunrise": "06:43 AM",
+    "sunrise_en": "06:43 AM",
+    "sunrise_ar": "06:43 ص",
     "schedule": [
       {
         "name": "FAJR",
@@ -64,12 +64,12 @@
       {
         "name": "ISHA",
         "nameAr": "العشاء",
-        "time24": "18:23",
-        "disp": "06:23",
+        "time24": "18:24",
+        "disp": "06:24",
         "ampm": "PM",
         "ampmAr": "م",
-        "full": "06:23 PM",
-        "fullAr": "06:23 م"
+        "full": "06:24 PM",
+        "fullAr": "06:24 م"
       }
     ]
   },
@@ -91,26 +91,21 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1754H AGO",
+    "ai_breakthrough_age": "UPDATED 1759H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "ByteBrite Launches AI-Powered Multi-Asset Trading Platform for Global Markets",
-    "executive_brief": "Human-in-the-loop AI governance aligned with Central Bank of Kuwait cybersecurity framework.",
-    "executive_brief_ar": "حوكمة ذكاء اصطناعي بإشراف بشري كامل متوافقة مع إطار الأمن السيبراني لبنك الكويت المركزي."
+    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
+    "executive_brief_ar": "المساعد الصوتي باللهجة الكويتية (مساعد) يعالج استفسارات العملاء على مدار الساعة دون انتظار."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "14°C",
+    "current_c": "12°C",
     "forecast_5day": [
-      {
-        "day": "FRI",
-        "dayAr": "الجمعة",
-        "high_low": "18°/12°"
-      },
       {
         "day": "SAT",
         "dayAr": "السبت",
-        "high_low": "17°/10°"
+        "high_low": "16°/10°"
       },
       {
         "day": "SUN",
@@ -120,12 +115,17 @@
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "14°/10°"
+        "high_low": "15°/12°"
       },
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
         "high_low": "17°/12°"
+      },
+      {
+        "day": "WED",
+        "dayAr": "الأربعاء",
+        "high_low": "18°/12°"
       }
     ]
   }
