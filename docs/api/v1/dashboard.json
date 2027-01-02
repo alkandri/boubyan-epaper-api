@@ -1,5 +1,5 @@
 {
-  "updated_at": "SAT, 02 JAN 2027 02:03 AST",
+  "updated_at": "SAT, 02 JAN 2027 07:16 AST",
   "date_en": "SAT, 02 JAN 2027",
   "date_ar": "السبت، 2 يناير 2027",
   "hijri_en": "24 RAJAB 1448 AH",
@@ -91,16 +91,16 @@
   },
   "headlines": {
     "boubyan_focus": "Best SME Banks 2027 | Middle East",
-    "ai_breakthrough_age": "UPDATED 1759H AGO",
+    "ai_breakthrough_age": "UPDATED 1765H AGO",
     "ai_breakthrough": "Launch HN: Respan (YC W24) – Open-source Rust AI gateway built around plugins",
     "fintech_tag": "LIVE • FINTECH",
     "fintech_ai": "ByteBrite Launches AI-Powered Multi-Asset Trading Platform for Global Markets",
-    "executive_brief": "Kuwaiti-dialect voice AI (Msa3ed) handles tier-1 banking inquiries 24/7 with zero queue latency.",
-    "executive_brief_ar": "المساعد الصوتي باللهجة الكويتية (مساعد) يعالج استفسارات العملاء على مدار الساعة دون انتظار."
+    "executive_brief": "Streaming ML risk engines score digital payments in milliseconds across multi-channel banking rails.",
+    "executive_brief_ar": "محركات المخاطر الذكية اللحظية تفحص المدفوعات الرقمية في أجزاء من الثانية عبر كافة القنوات."
   },
   "kuwait_weather": {
     "status": "live",
-    "current_c": "12°C",
+    "current_c": "10°C",
     "forecast_5day": [
       {
         "day": "SAT",
@@ -115,17 +115,17 @@
       {
         "day": "MON",
         "dayAr": "الإثنين",
-        "high_low": "15°/12°"
+        "high_low": "14°/11°"
       },
       {
         "day": "TUE",
         "dayAr": "الثلاثاء",
-        "high_low": "17°/12°"
+        "high_low": "18°/13°"
       },
       {
         "day": "WED",
         "dayAr": "الأربعاء",
-        "high_low": "18°/12°"
+        "high_low": "19°/12°"
       }
     ]
   }
